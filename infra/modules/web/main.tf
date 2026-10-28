@@ -4,7 +4,14 @@ variable "name" {
 
 variable "app_config" {
   description = "Settings the web app reads from config.json at start."
-  type        = map(any)
+  type = object({
+    apiUrl          = string
+    region          = string
+    userPoolId      = string
+    webClientId     = string
+    cognitoEndpoint = string
+    demoMode        = bool
+  })
 }
 
 resource "random_id" "bucket" {
