@@ -14,7 +14,7 @@ TF := $(if $(filter aws,$(TARGET)),terraform,tflocal)
 TF_VARS := -var target=$(TARGET) -var region=$(AWS_REGION) $(if $(MODEL_ID),-var model_id=$(MODEL_ID))
 LAYER_DIR := build/layer/python
 
-.PHONY: usage check install unit lint build deploy seed destroy outputs
+.PHONY: usage check install unit lint agent-requirements build deploy seed destroy outputs
 
 usage:  ## Show the available targets
 	@grep -hE '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  %-14s %s\n", $$1, $$2}'
@@ -34,6 +34,10 @@ unit:  ## Run the unit tests
 lint:  ## Lint the Python code
 	uv run ruff check .
 	uv run ruff format --check .
+
+agent-requirements:  ## Export the agent image dependencies from uv.lock
+	uv export --frozen --package support-agent --no-dev --no-hashes --no-emit-workspace \
+		--no-header --quiet -o agent/requirements.txt
 
 build:  ## Build the shared Lambda layer
 	rm -rf build/layer && mkdir -p $(LAYER_DIR)

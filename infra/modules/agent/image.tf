@@ -1,7 +1,7 @@
 locals {
   image_sources = concat(
     [for file in fileset("${var.repo_root}/agent/src", "**/*.py") : "${var.repo_root}/agent/src/${file}"],
-    ["${var.repo_root}/agent/Dockerfile", "${var.repo_root}/agent/pyproject.toml", "${var.repo_root}/uv.lock"],
+    ["${var.repo_root}/agent/Dockerfile", "${var.repo_root}/agent/requirements.txt"],
   )
   image_hash = substr(sha1(join("", [for file in local.image_sources : filesha1(file)])), 0, 12)
 }

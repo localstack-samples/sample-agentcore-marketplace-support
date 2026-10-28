@@ -1,7 +1,4 @@
 *
-!pyproject.toml
-!uv.lock
-!shared/pyproject.toml
-!agent/pyproject.toml
+!agent/requirements.txt
 !agent/src
 **/__pycache__
