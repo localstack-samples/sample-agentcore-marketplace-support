@@ -76,8 +76,10 @@ class GatewaySession:
 @asynccontextmanager
 async def open_gateway(url: str, tokens: TokenSource) -> AsyncIterator[GatewaySession]:
     headers = {"Authorization": f"Bearer {tokens.token()}"}
-    async with httpx2.AsyncClient(headers=headers, timeout=60) as http, streamable_http_client(
-        url, http_client=http, terminate_on_close=False
-    ) as streams, ClientSession(*streams[:2]) as session:
+    async with (
+        httpx2.AsyncClient(headers=headers, timeout=60) as http,
+        streamable_http_client(url, http_client=http, terminate_on_close=False) as streams,
+        ClientSession(*streams[:2]) as session,
+    ):
         await session.initialize()
         yield GatewaySession(session)
