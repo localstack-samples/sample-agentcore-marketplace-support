@@ -95,6 +95,9 @@ class EventRepo:
                 batch.put_item(Item=item)
         return stored
 
+    def get(self, ticket_id: str, seq: int) -> dict[str, Any]:
+        return get_item(self._table, {"ticket_id": ticket_id, "seq": seq})
+
     def list_after(self, ticket_id: str, after_seq: int) -> list[dict[str, Any]]:
         return query_all(
             self._table,

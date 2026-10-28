@@ -16,8 +16,9 @@ class MetricsRepo:
     def __init__(self, table):
         self._table = table
 
-    def increment(self, metric: str, by: int | Decimal = 1) -> int | Decimal:
-        return self._add(utc_now().strftime("%Y-%m-%d"), metric, by)
+    def increment(self, metric: str, by: int | Decimal = 1) -> None:
+        if by:
+            self._add(utc_now().strftime("%Y-%m-%d"), metric, by)
 
     def next_number(self, name: str) -> int:
         return int(self._add(COUNTER_DAY, name, 1))
