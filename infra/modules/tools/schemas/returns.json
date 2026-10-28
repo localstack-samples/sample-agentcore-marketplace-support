@@ -1,0 +1,46 @@
+[
+  {
+    "name": "check_return_eligibility",
+    "description": "Check if an item of a delivered order can be returned, and the refund it would get.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "ticket_id": {"type": "string", "description": "Ticket being worked. Set by the agent runtime, never by the model."},
+        "order_id": {"type": "string", "description": "Order id."},
+        "item_id": {"type": "string", "description": "Item id from get_order."},
+        "reason": {"type": "string", "description": "Why the customer returns the item."}
+      },
+      "required": ["ticket_id", "order_id", "item_id", "reason"]
+    }
+  },
+  {
+    "name": "create_return",
+    "description": "Create a return (RMA) for an eligible item and get a prepaid return label link.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "ticket_id": {"type": "string", "description": "Ticket being worked. Set by the agent runtime, never by the model."},
+        "order_id": {"type": "string", "description": "Order id."},
+        "item_id": {"type": "string", "description": "Item id from get_order."},
+        "reason": {"type": "string", "description": "Why the customer returns the item."}
+      },
+      "required": ["ticket_id", "order_id", "item_id", "reason"]
+    }
+  },
+  {
+    "name": "issue_refund",
+    "description": "Refund money for an order. Large amounts return REQUIRES_APPROVAL with an approval_id; after staff approve, call again with the same amount and that approval_id.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "ticket_id": {"type": "string", "description": "Ticket being worked. Set by the agent runtime, never by the model."},
+        "order_id": {"type": "string", "description": "Order id."},
+        "amount": {"type": "number", "description": "Amount in US dollars."},
+        "method": {"type": "string", "description": "original (back to the card) or store_credit."},
+        "reason": {"type": "string", "description": "Why the refund is due."},
+        "approval_id": {"type": "string", "description": "Only after staff approved this refund."}
+      },
+      "required": ["ticket_id", "order_id", "amount", "method", "reason"]
+    }
+  }
+]

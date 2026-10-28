@@ -1,0 +1,30 @@
+[
+  {
+    "name": "check_guarantee_eligibility",
+    "description": "Check if an order shipped by a third-party seller qualifies for a StackLift buyer guarantee claim.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "ticket_id": {"type": "string", "description": "Ticket being worked. Set by the agent runtime, never by the model."},
+        "order_id": {"type": "string", "description": "Order id."},
+        "claim_type": {"type": "string", "description": "NOT_DELIVERED or NOT_AS_DESCRIBED."}
+      },
+      "required": ["ticket_id", "order_id", "claim_type"]
+    }
+  },
+  {
+    "name": "file_guarantee_claim",
+    "description": "File a buyer guarantee claim. Large claims return REQUIRES_APPROVAL with an approval_id; after staff approve, call again with the same amount and that approval_id.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "ticket_id": {"type": "string", "description": "Ticket being worked. Set by the agent runtime, never by the model."},
+        "order_id": {"type": "string", "description": "Order id."},
+        "claim_type": {"type": "string", "description": "NOT_DELIVERED or NOT_AS_DESCRIBED."},
+        "amount": {"type": "number", "description": "Amount in US dollars."},
+        "approval_id": {"type": "string", "description": "Only after staff approved this claim."}
+      },
+      "required": ["ticket_id", "order_id", "claim_type", "amount"]
+    }
+  }
+]

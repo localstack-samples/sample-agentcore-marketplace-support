@@ -1,0 +1,15 @@
+[
+  {
+    "name": "search_policies",
+    "description": "Search StackLift policies (returns, refunds, shipping, warranty, buyer guarantee, payments, account security). Use it for any policy question and cite the doc_id.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "ticket_id": {"type": "string", "description": "Ticket being worked. Set by the agent runtime, never by the model."},
+        "query": {"type": "string", "description": "The question in plain words."},
+        "top_k": {"type": "integer", "description": "How many passages to return, 1 to 5."}
+      },
+      "required": ["ticket_id", "query"]
+    }
+  }
+]

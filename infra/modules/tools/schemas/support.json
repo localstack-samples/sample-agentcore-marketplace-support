@@ -1,0 +1,13 @@
+[
+  {
+    "name": "get_support_context",
+    "description": "Get the customer's tier and how often they contacted support about this ticket's order. Call it at the start of every new ticket.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "ticket_id": {"type": "string", "description": "Ticket being worked. Set by the agent runtime, never by the model."}
+      },
+      "required": ["ticket_id"]
+    }
+  }
+]

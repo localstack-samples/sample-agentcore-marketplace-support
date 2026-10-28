@@ -1,0 +1,65 @@
+[
+  {
+    "name": "get_customer_orders",
+    "description": "List the orders of the customer who opened this ticket, newest first.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "ticket_id": {"type": "string", "description": "Ticket being worked. Set by the agent runtime, never by the model."},
+        "status_filter": {"type": "string", "description": "Optional order status: PLACED, PACKING, SHIPPED, OUT_FOR_DELIVERY, DELIVERED, CANCELLED or RETURNED."}
+      },
+      "required": ["ticket_id"]
+    }
+  },
+  {
+    "name": "get_order",
+    "description": "Get one order with items, seller, delivery address and tracking events.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "ticket_id": {"type": "string", "description": "Ticket being worked. Set by the agent runtime, never by the model."},
+        "order_id": {"type": "string", "description": "Order id, for example O-1007."}
+      },
+      "required": ["ticket_id", "order_id"]
+    }
+  },
+  {
+    "name": "cancel_order",
+    "description": "Cancel an order that is still PLACED or PACKING. The full amount is refunded automatically.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "ticket_id": {"type": "string", "description": "Ticket being worked. Set by the agent runtime, never by the model."},
+        "order_id": {"type": "string", "description": "Order id."},
+        "reason": {"type": "string", "description": "Short reason in the customer's words."}
+      },
+      "required": ["ticket_id", "order_id", "reason"]
+    }
+  },
+  {
+    "name": "update_shipping_address",
+    "description": "Change the delivery address of an order that is still PLACED or PACKING.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "ticket_id": {"type": "string", "description": "Ticket being worked. Set by the agent runtime, never by the model."},
+        "order_id": {"type": "string", "description": "Order id."},
+        "address": {
+          "type": "object",
+          "description": "The new delivery address.",
+          "properties": {
+            "name": {"type": "string", "description": "Recipient name."},
+            "line1": {"type": "string", "description": "Street and number."},
+            "line2": {"type": "string", "description": "Apartment, suite or unit."},
+            "city": {"type": "string", "description": "City."},
+            "state": {"type": "string", "description": "State or region."},
+            "postal_code": {"type": "string", "description": "Postal code."},
+            "country": {"type": "string", "description": "Two-letter country code."}
+          },
+          "required": ["line1", "city", "postal_code", "country"]
+        }
+      },
+      "required": ["ticket_id", "order_id", "address"]
+    }
+  }
+]
