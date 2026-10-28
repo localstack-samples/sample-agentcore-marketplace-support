@@ -24,6 +24,7 @@ def check_return_eligibility(ctx: ToolContext, args: ToolArgs) -> ToolResult:
 def create_return(ctx: ToolContext, args: ToolArgs) -> ToolResult:
     order = ctx.owned_order(args.text("order_id"))
     item_id, reason = args.text("item_id"), args.text("reason")
+    ensure_not_flagged(ctx)
     quote = _return_quote(ctx, order, item_id, reason)
     refund = Decimal(str(quote["refund_amount"]))
     rma = ctx.record("RETURN_RMA", order["order_id"], refund, item_id=item_id, reason=reason)

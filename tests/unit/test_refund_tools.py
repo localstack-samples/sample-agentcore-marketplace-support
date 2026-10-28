@@ -146,3 +146,11 @@ def test_seller_shipped_orders_need_a_return_before_a_refund(world):
     assert refusal_code(lambda: issue_refund(ctx, refund_args(45))) == "USE_BUYER_GUARANTEE"
     create_return(ctx, ToolArgs({"order_id": "O-1", "item_id": "I-1", "reason": "too big"}))
     assert issue_refund(ctx, refund_args(10)).status.value == "REFUNDED"
+
+
+def test_flagged_accounts_cannot_start_a_return(world):
+    world.order("O-1")
+    ctx = world.context(world.ticket(), flags=["fraud_review"])
+    args = ToolArgs({"order_id": "O-1", "item_id": "I-1", "reason": "broken"})
+    assert refusal_code(lambda: create_return(ctx, args)) == "ACCOUNT_FLAGGED"
+    assert world.store.ledger.for_order("O-1") == []
