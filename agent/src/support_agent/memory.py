@@ -9,6 +9,7 @@ from datetime import UTC, datetime
 from typing import Any
 
 ROLE_FOR_MODEL = {"USER": "user", "ASSISTANT": "assistant", "OTHER": "user"}
+LONG_TERM_NAMESPACES = ("preferences", "facts")
 
 
 class ConversationMemory:
@@ -31,12 +32,16 @@ class ConversationMemory:
         )
 
     def facts_about(self, actor_id: str, query: str) -> list[str]:
-        records = self._client.retrieve_memory_records(
-            memoryId=self._memory_id,
-            namespace=f"/customers/{actor_id}",
-            searchCriteria={"searchQuery": query, "topK": 5},
-        )
-        return [r["content"]["text"] for r in records.get("memoryRecordSummaries", [])]
+        """Long-term records that the memory strategies extracted for this customer."""
+        facts: list[str] = []
+        for kind in LONG_TERM_NAMESPACES:
+            records = self._client.retrieve_memory_records(
+                memoryId=self._memory_id,
+                namespace=f"/customers/{actor_id}/{kind}",
+                searchCriteria={"searchQuery": query, "topK": 5},
+            )
+            facts.extend(r["content"]["text"] for r in records.get("memoryRecordSummaries", []))
+        return facts
 
     def _events(self, actor_id: str, session_id: str) -> list[dict[str, Any]]:
         params = {

@@ -128,3 +128,14 @@ resource "aws_bedrockagentcore_agent_runtime" "support" {
     replace_triggered_by = [docker_registry_image.agent.sha256_digest]
   }
 }
+
+# Long-term memory: AgentCore extracts preferences and facts from each customer's
+# conversations into namespaces the agent reads at the start of a turn.
+resource "aws_bedrockagentcore_memory_strategy" "customer" {
+  for_each = var.enable_long_term_memory ? { preferences = "USER_PREFERENCE", facts = "SEMANTIC" } : {}
+
+  memory_id           = aws_bedrockagentcore_memory.conversations.id
+  name                = "customer_${each.key}"
+  type                = each.value
+  namespace_templates = ["/customers/{actorId}/${each.key}"]
+}
