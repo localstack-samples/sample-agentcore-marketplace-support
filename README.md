@@ -88,6 +88,41 @@ make web TARGET=aws           # builds the web app and publishes it to S3 and Cl
 
 To run the web app on your machine against the deployed API, with a persona switcher, use `make web-dev TARGET=aws`.
 
+## Run on LocalStack
+
+[LocalStack](https://localstack.cloud) emulates AgentCore Runtime, Gateway and Memory on your machine, so the stack runs without an AWS account. AgentCore support in LocalStack is new. It needs the `localstack/localstack-pro:dev` image and the `ENABLE_BEDROCK_AGENTCORE=1` flag, and some parts are still missing. [PARITY.md](PARITY.md) lists each difference from AWS and the tests it affects.
+
+You need a LocalStack auth token, [lstk](https://github.com/localstack/lstk) and the tools from the prerequisites above, but no AWS credentials. `make` runs Terraform through `lstk terraform`, which points every AWS endpoint at LocalStack.
+
+Add an AgentCore profile to the lstk config file (`lstk config path` prints where it is):
+
+```toml
+[[containers]]
+type = "aws"
+tag  = "dev"
+port = "4566"
+env  = ["agentcore"]
+
+[env.agentcore]
+ENABLE_BEDROCK_AGENTCORE = "1"
+```
+
+Then start LocalStack and deploy:
+
+```bash
+lstk start
+echo "OPENROUTER_API_KEY=<your-key>" > .env      # git-ignored
+
+make install
+make deploy TARGET=localstack
+make seed TARGET=localstack
+make web TARGET=localstack
+```
+
+`make seed` prints the web app URL (`http://<id>.cloudfront.localhost.localstack.cloud:4566`) and the persona passwords. When LocalStack listens on another port, add the endpoint to every command, for example `make deploy TARGET=localstack LOCALSTACK_ENDPOINT=http://localhost.localstack.cloud:4599`.
+
+The agent still calls OpenRouter, so a LocalStack run uses model tokens like an AWS run. `make destroy TARGET=localstack` removes the stack.
+
 ## Try it
 
 Sign in as a customer, for example `asha@example.com`, and open **My orders**. Use **Get help** on an order, or open a ticket from **My tickets**. In a second window, sign in as `priya@stacklift.example` (support lead) to see the queue, the AI brief, approvals and the live trace. **Ops dashboard** shows the day's numbers.
@@ -134,7 +169,9 @@ make test TARGET=aws SUITE=full             # all golden tickets (19)
 make test TARGET=aws TICKET=GT-08,GT-14     # chosen tickets
 ```
 
-Golden tickets (`data/golden/tickets.yaml`) are scripted conversations driven through the public API as the personas. They assert outcomes and side effects (transactions, approvals, order changes), not exact wording, and each ticket gets one automatic retry. `make test` re-seeds first, so every run starts from the same data. Each run writes a report with outcomes, tools, guardrail codes and tokens to `test-results/`.
+Golden tickets (`data/golden/tickets.yaml`) are scripted conversations driven through the public API as the personas. They assert outcomes and side effects (transactions, approvals, order changes), not exact wording, and each ticket gets one automatic retry. A ticket that was escalated because the agent failed always fails its check, even when the outcome matches. `make test` re-seeds first, so every run starts from the same data. Each run writes a report with outcomes, tools, guardrail codes and tokens to `test-results/`.
+
+With `TARGET=localstack`, a test marked `parity_gap` is an expected failure, because a known LocalStack gap breaks it. The mark is strict: when LocalStack fixes the gap, the test passes, the run fails, and the mark and `PARITY.md` need an update.
 
 ## Optional features
 
