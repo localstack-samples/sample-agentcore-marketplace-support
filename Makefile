@@ -52,7 +52,7 @@ seed: tf-init  ## Load demo data, persona logins and the OpenRouter key
 	uv run python scripts/seed.py --target $(TARGET)
 
 test: seed  ## Run golden tickets (SUITE=smoke|full, or TICKET=GT-01,GT-08)
-	TARGET=$(TARGET) SUITE=$(SUITE) TICKET=$(TICKET) uv run pytest tests/golden -p no:cacheprovider -v
+	TARGET=$(TARGET) SUITE=$(SUITE) TICKET=$(TICKET) uv run pytest tests/golden -p no:cacheprovider -o addopts="" -v -rf
 
 burst: tf-init  ## Open N demo tickets at once (N=30 at most)
 	uv run python scripts/burst.py --target $(TARGET) -n $(or $(N),30)
