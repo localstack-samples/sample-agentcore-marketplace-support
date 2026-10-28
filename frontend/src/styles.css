@@ -78,6 +78,8 @@ textarea { resize: vertical; min-height: 70px; }
 .chip-ESCALATED { background: #fee2e2; color: var(--danger); }
 .chip-HUMAN_HANDLING { background: #fef3c7; color: #92400e; }
 .chip-RESOLVED, .chip-CLOSED, .chip-DELIVERED { background: #dcfce7; color: var(--ok); }
+.chip-SHIPPED, .chip-OUT_FOR_DELIVERY, .chip-PLACED, .chip-PACKING { background: #dbeafe; color: var(--info); }
+.chip-CANCELLED, .chip-RETURNED { background: #f3f4f6; color: var(--muted); }
 .chip-ok { background: #dcfce7; color: var(--ok); }
 .chip-bad { background: #fee2e2; color: var(--danger); }
 .chip-warn { background: #ffedd5; color: var(--warn); }
