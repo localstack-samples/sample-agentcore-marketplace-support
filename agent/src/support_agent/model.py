@@ -20,5 +20,10 @@ def build_model(settings: Settings) -> OpenAIModel:
     return OpenAIModel(
         client_args=client_args,
         model_id=settings.model_id,
-        params={"temperature": 0.2, "max_tokens": 1024},
+        params={
+            "temperature": 0.2,
+            # Reasoning tokens count toward max_tokens on Gemini, so leave room for both.
+            "max_tokens": 4096,
+            "extra_body": {"reasoning": {"effort": "low"}},
+        },
     )
