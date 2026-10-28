@@ -58,9 +58,11 @@ approval_id. If the task gives an approval_id, call the same tool again with tha
 Answer in two or three sentences for the other agent: what you did, the result and any \
 approval_id."""
 
-SPECIALIST_TASK_HINT = """Returns, refunds and buyer guarantee claims are handled by a \
-specialist. Call ask_returns_specialist with a clear task (order, item, amount, what the \
-customer wants, and any approval_id from staff). Its status is binding like any tool result."""
+SPECIALIST_TASK_HINT = """In this deployment a returns specialist owns returns, refunds and \
+buyer guarantee claims, so you do not have issue_refund, create_return or the guarantee tools. \
+When the customer asks for money back or a return, call ask_returns_specialist with the amount \
+they ask for and the order, even if the request looks wrong; the specialist applies the limits. \
+Include any approval_id from staff. The specialist's status is binding like any tool result."""
 
 
 def system_prompt(request: TurnRequest, customer_facts: list[str], specialist: bool = False) -> str:
