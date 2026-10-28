@@ -6,10 +6,11 @@ from contextlib import AbstractAsyncContextManager
 from dataclasses import dataclass
 from typing import Any
 
+from mcp import types
 from strands import Agent
 from strands.models import Model
 
-from support_agent.binding import BoundToolset
+from support_agent.binding import BoundToolset, ToolGateway, model_name
 from support_agent.config import Settings
 from support_agent.finish import TurnFinisher
 from support_agent.gateway import GatewaySession
@@ -22,11 +23,21 @@ logger = logging.getLogger(__name__)
 
 
 @dataclass(frozen=True)
+class RemoteTool:
+    """A tool served outside the MCP gateway that takes over some gateway tools."""
+
+    client: ToolGateway
+    tool: types.Tool
+    replaces: frozenset[str]
+
+
+@dataclass(frozen=True)
 class TurnDependencies:
     settings: Settings
     model: Model
     memory: ConversationMemory
     open_gateway: Callable[[], AbstractAsyncContextManager[GatewaySession]]
+    remote_tools: tuple[RemoteTool, ...] = ()
 
 
 async def run_turn(request: TurnRequest, deps: TurnDependencies) -> AsyncIterator[dict[str, Any]]:
@@ -74,16 +85,31 @@ class Turn:
 
     async def _agent(self, gateway: GatewaySession, facts: list[str]) -> Agent:
         listed = await gateway.list_tools()
-        toolset = BoundToolset(
-            gateway, self._session, self._recorder, self._deps.settings.max_tool_calls
-        )
         brief = self._request.kind == "brief_request"
-        bound = toolset.read_only_tools(listed) if brief else toolset.all_tools(listed)
+        remote = () if brief else self._deps.remote_tools
+        tools = self._gateway_tools(gateway, listed, brief, remote) + self._remote_tools(remote)
         return Agent(
             model=self._deps.model,
-            tools=[*bound, self._finisher.tool()],
-            system_prompt=system_prompt(self._request, facts),
+            tools=[*tools, self._finisher.tool()],
+            system_prompt=system_prompt(self._request, facts, specialist=bool(remote)),
             callback_handler=None,
+        )
+
+    def _gateway_tools(self, gateway, listed, brief: bool, remote: tuple[RemoteTool, ...]) -> list:
+        toolset = self._toolset(gateway)
+        if brief:
+            return toolset.read_only_tools(listed)
+        replaced = {name for tool in remote for name in tool.replaces}
+        return toolset.all_tools([t for t in listed if model_name(t.name) not in replaced])
+
+    def _remote_tools(self, remote: tuple[RemoteTool, ...]) -> list:
+        return [
+            bound for tool in remote for bound in self._toolset(tool.client).all_tools([tool.tool])
+        ]
+
+    def _toolset(self, client: ToolGateway) -> BoundToolset:
+        return BoundToolset(
+            client, self._session, self._recorder, self._deps.settings.max_tool_calls
         )
 
     async def _stream(self, agent: Agent) -> AsyncIterator[dict[str, Any]]:

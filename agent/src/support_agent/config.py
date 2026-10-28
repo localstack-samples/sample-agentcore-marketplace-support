@@ -20,6 +20,7 @@ class Settings:
     max_tool_calls: int
     long_term_memory: bool
     agent_role: str
+    specialist_url: str
 
     @classmethod
     def from_env(cls) -> "Settings":
@@ -38,6 +39,7 @@ class Settings:
             max_tool_calls=int(env.get("MAX_TOOL_CALLS", "12")),
             long_term_memory=env.get("FEATURE_LTM", "false") == "true",
             agent_role=env.get("AGENT_ROLE", "triage"),
+            specialist_url=env.get("SPECIALIST_URL", ""),
         )
 
 

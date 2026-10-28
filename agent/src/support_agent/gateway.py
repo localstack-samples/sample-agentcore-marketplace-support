@@ -80,3 +80,36 @@ async def open_gateway(url: str, tokens: TokenSource) -> AsyncIterator[GatewaySe
     ):
         await session.initialize()
         yield GatewaySession(session)
+
+
+class SpecialistClient:
+    """Calls the returns specialist runtime through its gateway HTTP target."""
+
+    def __init__(self, url: str, tokens: TokenSource):
+        self._url = url
+        self._tokens = tokens
+
+    async def call(self, name: str, arguments: dict) -> str:
+        body = {"ticket_id": arguments["ticket_id"], "request": arguments["request"]}
+        headers = {"Authorization": f"Bearer {self._tokens.token()}"}
+        async with httpx.AsyncClient(timeout=150) as http:
+            response = await http.post(self._url, json=body, headers=headers)
+        response.raise_for_status()
+        return response.text
+
+
+SPECIALIST_TOOL = types.Tool(
+    name="specialist___ask_returns_specialist",
+    description=(
+        "Ask the returns specialist to check or carry out a return, refund or buyer guarantee "
+        "claim for this ticket. Describe the task in plain words."
+    ),
+    input_schema={
+        "type": "object",
+        "properties": {
+            "ticket_id": {"type": "string"},
+            "request": {"type": "string", "description": "The task for the specialist."},
+        },
+        "required": ["ticket_id", "request"],
+    },
+)
