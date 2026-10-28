@@ -71,7 +71,7 @@ function TraceItem({ event, turnStartedAt }: { event: TicketEvent; turnStartedAt
           title={
             <>
               <span className={`chip ${OUTCOME_CLASS[p.outcome] ?? ""}`}>{p.outcome}</span>{" "}
-              <span className="muted">after {seconds(event.ts, turnStartedAt)} s</span>
+              <span className="muted">after {p.turn_seconds ?? seconds(event.ts, turnStartedAt)} s</span>
             </>
           }
           detail={p.customer_message}

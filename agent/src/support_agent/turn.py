@@ -1,6 +1,7 @@
 """One agent turn: load memory, run the model with bound tools, stream the trace."""
 
 import logging
+import time
 from collections.abc import AsyncIterator, Callable
 from contextlib import AbstractAsyncContextManager
 from dataclasses import dataclass
@@ -58,6 +59,7 @@ class Turn:
         self._session = request.ticket.ticket_id
         self._recorder = TraceRecorder()
         self._finisher = TurnFinisher(brief_request=request.kind == "brief_request")
+        self._started = time.monotonic()
 
     async def events(self) -> AsyncIterator[dict[str, Any]]:
         turns = self._deps.memory.history(
@@ -133,7 +135,8 @@ class Turn:
         payload = self._finisher.payload
         self._deps.memory.append(self._actor, self._session, payload.customer_message, "ASSISTANT")
         yield trace_event("memory.write", role="ASSISTANT", count=1)
-        yield trace_event("turn.finished", **payload.model_dump())
+        seconds = round(time.monotonic() - self._started, 1)
+        yield trace_event("turn.finished", turn_seconds=seconds, **payload.model_dump())
 
     def _customer_facts(self) -> list[str]:
         if not self._deps.settings.long_term_memory:
