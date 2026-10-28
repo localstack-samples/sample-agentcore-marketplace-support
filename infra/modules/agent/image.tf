@@ -9,7 +9,11 @@ locals {
   registry_login = data.aws_ecr_authorization_token.registry
 }
 
-data "aws_ecr_authorization_token" "registry" {}
+# Read the token after the repository exists: some ECR emulators only know a registry once
+# it holds a repository, and the provider fails on an empty token list.
+data "aws_ecr_authorization_token" "registry" {
+  depends_on = [aws_ecr_repository.agent]
+}
 
 resource "aws_ecr_repository" "agent" {
   name                 = "${var.name}-agent"
