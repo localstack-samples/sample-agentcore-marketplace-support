@@ -6,7 +6,7 @@ export AWS_DEFAULT_REGION ?= $(AWS_REGION)
 
 TF_DIR := infra
 TF := $(if $(filter aws,$(TARGET)),terraform,tflocal)
-TF_VARS := -var target=$(TARGET) $(if $(MODEL_ID),-var model_id=$(MODEL_ID))
+TF_VARS := -var target=$(TARGET) -var region=$(AWS_REGION) $(if $(MODEL_ID),-var model_id=$(MODEL_ID))
 LAYER_DIR := build/layer/python
 
 .PHONY: usage check install unit lint build deploy destroy outputs
@@ -39,8 +39,9 @@ build:  ## Build the shared Lambda layer
 deploy: build tf-init  ## Deploy the stack (TARGET=aws or TARGET=localstack)
 	cd $(TF_DIR) && $(TF) apply -input=false -auto-approve $(TF_VARS)
 
-destroy: tf-init  ## Remove the stack
+destroy: tf-init  ## Remove the stack and the agent log groups
 	cd $(TF_DIR) && $(TF) destroy -input=false -auto-approve $(TF_VARS)
+	uv run python scripts/delete_runtime_logs.py --region $(AWS_REGION)
 
 outputs: tf-init  ## Print the stack outputs as JSON
 	@cd $(TF_DIR) && $(TF) output -json

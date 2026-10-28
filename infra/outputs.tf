@@ -41,3 +41,11 @@ output "gateway_client_secret_arn" {
 output "tools_scope" {
   value = module.auth.tools_scope
 }
+
+output "runtime_arn" {
+  value = module.agent.runtime_arn
+}
+
+output "memory_id" {
+  value = module.agent.memory_id
+}

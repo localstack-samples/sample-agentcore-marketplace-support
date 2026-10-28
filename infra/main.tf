@@ -47,3 +47,24 @@ module "tools" {
   discovery_url      = module.auth.discovery_url
   m2m_client_id      = module.auth.m2m_client_id
 }
+
+module "agent" {
+  source                  = "./modules/agent"
+  name                    = local.name
+  agentcore_name          = local.agentcore_name
+  repo_root               = local.repo_root
+  model_id                = var.model_id
+  openai_base_url         = var.openai_base_url
+  idle_timeout            = var.runtime_idle_timeout
+  max_lifetime            = var.runtime_max_lifetime
+  openrouter_secret_arn   = module.secrets.openrouter_secret_arn
+  enable_long_term_memory = var.enable_long_term_memory
+
+  gateway = {
+    url               = module.tools.gateway_url
+    token_url         = module.auth.token_url
+    client_id         = module.auth.m2m_client_id
+    client_secret_arn = module.secrets.gateway_client_secret_arn
+    scope             = module.auth.tools_scope
+  }
+}
