@@ -126,3 +126,18 @@ def test_the_approval_stays_on_the_ticket_after_the_approved_turn(world):
     work = {"ticket_id": "T-1", "kind": "approval_decision", "ref": {"approval_id": approval_id}}
     run(world, [finished("RESOLVED")], work=work)
     assert world.store.tickets.get("T-1")["approval_id"] == approval_id
+
+
+def test_a_brief_request_escalates_a_ticket_whose_customer_asked_for_a_person(world):
+    world.ticket(display_id="T-1001", status="AWAITING_CUSTOMER", human_requested=True)
+    brief = {
+        "type": "turn.finished",
+        "outcome": "ESCALATED",
+        "customer_message": "A person will reply.",
+        "brief": BRIEF,
+    }
+    agent, _ = run(world, [brief], work={"ticket_id": "T-1", "kind": "brief_request", "ref": {}})
+    stored = world.store.tickets.get("T-1")
+    assert agent.calls and agent.calls[0][1]["kind"] == "brief_request"
+    assert (stored["status"], stored["human_requested"]) == ("ESCALATED", False)
+    assert stored["brief"]["summary"] == "needs review"

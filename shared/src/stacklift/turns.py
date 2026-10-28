@@ -32,6 +32,7 @@ class AgentSessions(Protocol):
 
 
 STOP_SESSION_AFTER = frozenset({"ESCALATED"})
+HUMAN_OWNED_FOR_BRIEF = frozenset({"ESCALATED", "HUMAN_HANDLING"})
 FAILURE_BRIEF = {
     "summary": "Agent unavailable. The agent could not finish this ticket.",
     "category": "agent_failure",
@@ -82,6 +83,8 @@ class TurnRunner:
     def handle(self, work_item: dict[str, Any], final_attempt: bool) -> None:
         ticket = self._store.tickets.get(work_item["ticket_id"])
         kind = work_item["kind"]
+        if kind == WorkKind.BRIEF_REQUEST:
+            ticket = self._escalate_for_person(ticket)
         if not accepts_work(ticket["status"], kind):
             self._log(
                 ticket,
@@ -97,6 +100,16 @@ class TurnRunner:
             self._give_up(ticket, record)
         else:
             raise TurnFailed("; ".join(record.errors) or "the turn ended without finish_turn")
+
+    def _escalate_for_person(self, ticket: dict[str, Any]) -> dict[str, Any]:
+        """The customer asked for a person during a turn; the queue ran that turn first."""
+        if not ticket.get("human_requested") or ticket["status"] in HUMAN_OWNED_FOR_BRIEF:
+            return ticket
+        updated = self._store.tickets.transition(
+            ticket["ticket_id"], {ticket["status"]}, {"status": TicketStatus.ESCALATED.value}
+        )
+        self._log(ticket, events.status_change(ticket["status"], updated["status"], "customer"))
+        return updated
 
     def _payload(self, ticket: dict[str, Any], work_item: dict[str, Any]) -> dict[str, Any]:
         customer = self._store.customers.get(ticket["customer_id"])
@@ -168,7 +181,8 @@ class TurnRunner:
             self._store.metrics.increment("guardrail_overrides")
         self._log(ticket, events.message("ai", finish["customer_message"]))
         if kind == WorkKind.BRIEF_REQUEST:
-            updated = self._store.tickets.update(ticket["ticket_id"], _brief_fields(finish))
+            changes = {**_brief_fields(finish), "human_requested": False}
+            updated = self._store.tickets.update(ticket["ticket_id"], changes)
             self._notify(updated, finish["brief"]["summary"])
             self._stop_session(updated)
             return
@@ -178,7 +192,8 @@ class TurnRunner:
         self, ticket: dict[str, Any], finish: dict[str, Any], record: TurnRecord
     ) -> Verdict:
         proposed = TurnOutcome(finish["outcome"])
-        if ticket.get("human_requested") and proposed is not TurnOutcome.ESCALATED:
+        latest = self._store.tickets.get(ticket["ticket_id"])
+        if latest.get("human_requested") and proposed is not TurnOutcome.ESCALATED:
             return Verdict(TurnOutcome.ESCALATED, override_reason="the customer asked for a human")
         return reconcile(
             proposed,
