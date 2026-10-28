@@ -28,11 +28,22 @@ export function useEventLog(
 ) {
   const [events, setEvents] = useState<TicketEvent[]>([]);
   const lastSeq = useRef(0);
+  const polling = useRef(false);
   const poll = useCallback(async () => {
-    const fresh = await fetchAfter(ticketId, lastSeq.current);
-    if (fresh.length === 0) return;
-    lastSeq.current = fresh[fresh.length - 1].seq;
-    setEvents((known) => [...known, ...fresh]);
+    // A slow response must not overlap the next poll, or both would add the same events.
+    if (polling.current) return;
+    polling.current = true;
+    try {
+      const fresh = await fetchAfter(ticketId, lastSeq.current);
+      if (fresh.length === 0) return;
+      lastSeq.current = Math.max(lastSeq.current, ...fresh.map((event) => event.seq));
+      setEvents((known) => {
+        const seen = new Set(known.map((event) => event.seq));
+        return [...known, ...fresh.filter((event) => !seen.has(event.seq))];
+      });
+    } finally {
+      polling.current = false;
+    }
   }, [ticketId, fetchAfter]);
   useEffect(() => {
     lastSeq.current = 0;
