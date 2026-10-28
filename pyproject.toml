@@ -34,6 +34,7 @@ pythonpath = ["lambdas", "scripts"]
 addopts = "-q"
 markers = [
     "golden: runs against a deployed stack",
+    "parity_gap(id): fails on LocalStack because of the gap with this id in PARITY.md",
 ]
 
 [tool.ruff]

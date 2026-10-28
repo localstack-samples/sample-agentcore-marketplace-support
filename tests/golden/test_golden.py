@@ -12,6 +12,7 @@ from conftest import selected_cases
 pytestmark = pytest.mark.golden
 
 
+@pytest.mark.parity_gap("P1")
 @pytest.mark.flaky(reruns=1)
 @pytest.mark.parametrize("case", selected_cases(), ids=lambda case: case["id"])
 def test_golden_ticket(case, target, staff, report):

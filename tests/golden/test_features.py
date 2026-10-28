@@ -36,6 +36,8 @@ def play(target: str, staff, case: dict) -> Observed:
     )
 
 
+@pytest.mark.parity_gap("P1")
+@pytest.mark.parity_gap("P3")
 @pytest.mark.parametrize("case_id", ["GT-06", "GT-08"])
 def test_returns_go_through_the_specialist(target, staff, case_id):
     if not feature_on(target, "specialist_agent"):
@@ -46,6 +48,8 @@ def test_returns_go_through_the_specialist(target, staff, case_id):
     assert not failures(expect, seen), failures(expect, seen)
 
 
+@pytest.mark.parity_gap("P1")
+@pytest.mark.parity_gap("P4")
 def test_escalation_stops_the_agent_session(target, staff):
     if not feature_on(target, "stop_session"):
         pytest.skip("stop session is off")
@@ -54,6 +58,8 @@ def test_escalation_stops_the_agent_session(target, staff):
     assert any(e["type"] == "session.stopped" for e in seen.events)
 
 
+@pytest.mark.parity_gap("P1")
+@pytest.mark.parity_gap("P5")
 def test_long_term_memory_carries_preferences_to_the_next_ticket(target, staff):
     if not feature_on(target, "long_term_memory"):
         pytest.skip("long-term memory is off")

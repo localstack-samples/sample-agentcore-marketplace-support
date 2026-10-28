@@ -28,9 +28,23 @@ def selected_cases() -> list[dict]:
     return cases
 
 
+def current_target() -> str:
+    return os.environ.get("TARGET", "localstack")
+
+
+def pytest_collection_modifyitems(items):
+    """A known LocalStack gap must fail there. A pass means PARITY.md is out of date."""
+    if current_target() != "localstack":
+        return
+    for item in items:
+        for gap in item.iter_markers("parity_gap"):
+            reason = f"LocalStack gap {gap.args[0]} (see PARITY.md)"
+            item.add_marker(pytest.mark.xfail(strict=True, reason=reason))
+
+
 @pytest.fixture(scope="session")
 def target() -> str:
-    return os.environ.get("TARGET", "localstack")
+    return current_target()
 
 
 @pytest.fixture(scope="session")
