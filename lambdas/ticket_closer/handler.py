@@ -23,10 +23,12 @@ def handler(event: dict, context) -> dict:
 
 
 def _stop_session(ticket_id: str) -> None:
-    if os.environ.get("FEATURE_STOP_SESSION") != "true":
-        return
-    runtime = AgentRuntime(boto3.client("bedrock-agentcore"), aws.setting("AGENT_RUNTIME_ARN"))
+    runtime = AgentRuntime(
+        boto3.client("bedrock-agentcore"),
+        aws.setting("AGENT_RUNTIME_ARN"),
+        stop_sessions=os.environ.get("FEATURE_STOP_SESSION") == "true",
+    )
     try:
         runtime.stop_session(ticket_id)
     except Exception:
-        logger.info("no live session to stop for %s", ticket_id)
+        logger.info("no running session to stop for %s", ticket_id)

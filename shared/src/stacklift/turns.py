@@ -2,11 +2,12 @@
 
 import json
 import logging
-from collections.abc import Callable, Iterator
+from collections.abc import Iterator
 from dataclasses import dataclass, field
-from typing import Any
+from typing import Any, Protocol
 
 from stacklift import events
+from stacklift.agent_runtime import SessionsDisabled, session_id
 from stacklift.clock import from_iso, to_iso, utc_now
 from stacklift.consistency import ToolObservation, Verdict, reconcile
 from stacklift.notify import Notifier, audience_for
@@ -23,7 +24,14 @@ from stacklift.tickets import (
 
 logger = logging.getLogger(__name__)
 
-AgentStream = Callable[[str, dict], Iterator[Any]]
+
+class AgentSessions(Protocol):
+    def stream_turn(self, runtime_session_id: str, payload: dict[str, Any]) -> Iterator[Any]: ...
+
+    def stop_session(self, ticket_id: str) -> None: ...
+
+
+STOP_SESSION_AFTER = frozenset({"ESCALATED"})
 FAILURE_BRIEF = {
     "summary": "Agent unavailable. The agent could not finish this ticket.",
     "category": "agent_failure",
@@ -66,9 +74,9 @@ class TurnRecord:
 
 
 class TurnRunner:
-    def __init__(self, store: Store, stream_turn: AgentStream, notifier: Notifier):
+    def __init__(self, store: Store, agent: AgentSessions, notifier: Notifier):
         self._store = store
-        self._stream_turn = stream_turn
+        self._agent = agent
         self._notifier = notifier
 
     def handle(self, work_item: dict[str, Any], final_attempt: bool) -> None:
@@ -131,7 +139,7 @@ class TurnRunner:
         record = TurnRecord()
         buffer = EventBuffer(lambda batch: self._store.events.append(ticket["ticket_id"], batch))
         try:
-            for trace in self._stream_turn(f"ticket-{ticket['ticket_id']}", payload):
+            for trace in self._agent.stream_turn(session_id(ticket["ticket_id"]), payload):
                 trace = (
                     trace if isinstance(trace, dict) else {"type": "error", "message": str(trace)}
                 )
@@ -162,6 +170,7 @@ class TurnRunner:
         if kind == WorkKind.BRIEF_REQUEST:
             updated = self._store.tickets.update(ticket["ticket_id"], _brief_fields(finish))
             self._notify(updated, finish["brief"]["summary"])
+            self._stop_session(updated)
             return
         self._close_turn(ticket, verdict, finish)
 
@@ -198,6 +207,7 @@ class TurnRunner:
         )
         self._store.metrics.increment(f"outcome_{verdict.outcome.value.lower()}")
         self._notify(updated, finish["customer_message"])
+        self._stop_session(updated)
 
     def _give_up(self, ticket: dict[str, Any], record: TurnRecord) -> None:
         logger.error("giving up on ticket %s: %s", ticket["ticket_id"], record.errors)
@@ -215,6 +225,19 @@ class TurnRunner:
         self._log(ticket, events.notice("A support specialist will take over this conversation."))
         self._store.metrics.increment("outcome_escalated")
         self._notify(updated, FAILURE_BRIEF["summary"])
+
+    def _stop_session(self, ticket: dict[str, Any]) -> None:
+        """Staff own escalated tickets, so the agent session is not needed until a reopen."""
+        if ticket["status"] not in STOP_SESSION_AFTER:
+            return
+        try:
+            self._agent.stop_session(ticket["ticket_id"])
+        except SessionsDisabled:
+            return
+        except Exception:
+            logger.info("no running session to stop for %s", ticket["ticket_id"])
+            return
+        self._log(ticket, events.staff_event("session.stopped", {"reason": ticket["status"]}))
 
     def _notify(self, ticket: dict[str, Any], summary: str) -> None:
         audience = audience_for(ticket["status"])

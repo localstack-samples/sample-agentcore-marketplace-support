@@ -27,7 +27,9 @@ def handler(event: dict, context) -> None:
 @cache
 def _runner() -> TurnRunner:
     runtime = AgentRuntime(
-        boto3.client("bedrock-agentcore", config=STREAM_CONFIG), aws.setting("AGENT_RUNTIME_ARN")
+        boto3.client("bedrock-agentcore", config=STREAM_CONFIG),
+        aws.setting("AGENT_RUNTIME_ARN"),
+        stop_sessions=os.environ.get("FEATURE_STOP_SESSION") == "true",
     )
     notifier = Notifier(aws.client("sns"), aws.setting("NOTIFICATIONS_TOPIC_ARN"))
-    return TurnRunner(aws.store(), runtime.stream_turn, notifier)
+    return TurnRunner(aws.store(), runtime, notifier)

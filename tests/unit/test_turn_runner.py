@@ -19,10 +19,14 @@ class ScriptedAgent:
     def __init__(self, traces: list[dict]):
         self.traces = traces
         self.calls: list[tuple[str, dict]] = []
+        self.stopped: list[str] = []
 
-    def __call__(self, session_id: str, payload: dict):
+    def stream_turn(self, session_id: str, payload: dict):
         self.calls.append((session_id, payload))
         yield from self.traces
+
+    def stop_session(self, ticket_id: str) -> None:
+        self.stopped.append(ticket_id)
 
 
 def finished(outcome: str, **extra) -> dict:
@@ -74,7 +78,9 @@ def test_claimed_resolution_after_an_approval_request_is_overridden(world, ticke
 
 
 def test_escalation_stores_the_brief_for_staff(world, ticket):
-    _, notifier = run(world, [finished("ESCALATED", brief=BRIEF)])
+    agent, notifier = run(world, [finished("ESCALATED", brief=BRIEF)])
+    assert agent.stopped == ["T-1"]
+    assert "session.stopped" in event_types(world)
     stored = world.store.tickets.get("T-1")
     assert (stored["status"], stored["category"]) == ("ESCALATED", "refund")
     assert notifier.sent == [("team", "ESCALATED")]
