@@ -90,6 +90,8 @@ resource "aws_bedrockagentcore_gateway_target" "returns_specialist" {
 
   name               = local.specialist_target
   gateway_identifier = aws_bedrockagentcore_gateway.specialists[0].gateway_id
+  # AWS copies the runtime description onto the target; set it here so the plan matches.
+  description = aws_bedrockagentcore_agent_runtime.specialist[0].description
 
   credential_provider_configuration {
     gateway_iam_role {}
