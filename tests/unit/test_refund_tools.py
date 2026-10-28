@@ -138,3 +138,11 @@ def test_create_return_writes_an_rma_and_a_label_once(world):
     assert result.data["label_url"].endswith(result.data["rma_id"])
     assert world.labels[result.data["rma_id"]].startswith("StackLift return label")
     assert refusal_code(lambda: create_return(ctx, args)) == "ALREADY_RETURNED"
+
+
+def test_seller_shipped_orders_need_a_return_before_a_refund(world):
+    world.order("O-1", seller_id="S-3P", delivered_at=to_iso(NOW - timedelta(days=2)))
+    ctx = world.context(world.ticket())
+    assert refusal_code(lambda: issue_refund(ctx, refund_args(45))) == "USE_BUYER_GUARANTEE"
+    create_return(ctx, ToolArgs({"order_id": "O-1", "item_id": "I-1", "reason": "too big"}))
+    assert issue_refund(ctx, refund_args(10)).status.value == "REFUNDED"

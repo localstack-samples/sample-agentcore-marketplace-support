@@ -41,6 +41,7 @@ def issue_refund(ctx: ToolContext, args: ToolArgs) -> ToolResult:
     reason = args.text("reason")
     approval_id = args.optional_text("approval_id")
     ensure_not_flagged(ctx)
+    _ensure_marketplace_refund(ctx, order)
     _ensure_refundable(ctx, order, amount)
     if approval_id:
         consume_approval(ctx, approval_id, order, "REFUND", amount)
@@ -105,6 +106,19 @@ def _restocking_fee(seller: dict[str, Any], item: dict[str, Any], reason: str) -
         return Decimal("0")
     percent = Decimal(str(seller.get("restocking_fee_pct", 0)))
     return money(item["price"] * item["qty"] * percent / 100)
+
+
+def _ensure_marketplace_refund(ctx: ToolContext, order: dict[str, Any]) -> None:
+    """Seller-shipped orders are refunded through a return or the buyer guarantee."""
+    if ctx.store.sellers.get(order["seller_id"])["fulfillment"] != "SELLER":
+        return
+    if any(e["type"] == "RETURN_RMA" for e in ctx.store.ledger.for_order(order["order_id"])):
+        return
+    raise not_allowed(
+        "USE_BUYER_GUARANTEE",
+        "A third-party seller shipped this order. Create a return first, or use the buyer "
+        "guarantee for items that did not arrive or are not as described.",
+    )
 
 
 def _ensure_refundable(ctx: ToolContext, order: dict[str, Any], amount: Decimal) -> None:
