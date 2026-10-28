@@ -68,7 +68,7 @@ flowchart LR
 - An AWS account in a Region where AgentCore Runtime, Gateway and Memory are available. The sample was tested in `us-west-2`.
 - AWS credentials for that account, for example a named profile.
 - [Terraform](https://developer.hashicorp.com/terraform/install) 1.9 or later.
-- Docker. AgentCore needs a `linux/arm64` image: Apple silicon builds it natively; on x86 enable QEMU emulation (`docker run --privileged --rm tonistiigi/binfmt --install arm64`).
+- Docker with Buildx (included in Docker Desktop and OrbStack). Terraform builds the agent image and pushes it to ECR. AgentCore needs a `linux/arm64` image: Apple silicon builds it natively; on x86 enable QEMU emulation (`docker run --privileged --rm tonistiigi/binfmt --install arm64`).
 - [uv](https://docs.astral.sh/uv/) and Node.js 22.
 - An [OpenRouter API key](https://openrouter.ai/settings/keys).
 
