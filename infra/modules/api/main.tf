@@ -190,6 +190,7 @@ resource "aws_lambda_permission" "api" {
   source_arn    = "${aws_apigatewayv2_api.this.execution_arn}/*/*"
 }
 
+# The API reports its own endpoint; the stage invoke_url is built from the AWS domain.
 output "url" {
-  value = aws_apigatewayv2_stage.default.invoke_url
+  value = aws_apigatewayv2_api.this.api_endpoint
 }
