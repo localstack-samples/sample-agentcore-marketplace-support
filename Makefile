@@ -14,7 +14,7 @@ TF := $(if $(filter aws,$(TARGET)),terraform,tflocal)
 TF_VARS := -var target=$(TARGET) -var region=$(AWS_REGION) $(if $(MODEL_ID),-var model_id=$(MODEL_ID))
 LAYER_DIR := build/layer/python
 
-.PHONY: usage check install unit lint agent-requirements build deploy seed destroy outputs
+.PHONY: usage check install unit lint agent-requirements build deploy seed web web-dev destroy outputs
 
 usage:  ## Show the available targets
 	@grep -hE '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  %-14s %s\n", $$1, $$2}'
@@ -50,6 +50,14 @@ deploy: build tf-init  ## Deploy the stack (TARGET=aws or TARGET=localstack)
 
 seed: tf-init  ## Load demo data, persona logins and the OpenRouter key
 	uv run python scripts/seed.py --target $(TARGET)
+
+web: tf-init  ## Build the web app and publish it to the site bucket
+	cd frontend && (test -d node_modules || npm ci --no-audit --no-fund) && npm run build
+	uv run python scripts/publish_web.py --target $(TARGET)
+
+web-dev: tf-init  ## Run the web app locally against the deployed API, with demo personas
+	uv run python scripts/web_dev_config.py --target $(TARGET)
+	cd frontend && (test -d node_modules || npm ci --no-audit --no-fund) && npm run dev
 
 destroy: tf-init  ## Remove the stack and the agent log groups
 	cd $(TF_DIR) && $(TF) destroy -input=false -auto-approve $(TF_VARS)
