@@ -181,10 +181,11 @@ class TurnRunner:
     def _close_turn(self, ticket: dict[str, Any], verdict: Verdict, finish: dict[str, Any]) -> None:
         changes = {
             "status": verdict.outcome.value,
-            "approval_id": verdict.approval_id,
             "human_requested": False,
             **_brief_fields(finish),
         }
+        if verdict.approval_id:
+            changes["approval_id"] = verdict.approval_id
         if verdict.outcome is TurnOutcome.RESOLVED:
             changes["resolved_at"] = to_iso(utc_now())
         if not ticket.get("first_response_at"):

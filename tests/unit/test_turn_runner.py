@@ -109,3 +109,14 @@ def test_human_request_during_a_turn_wins_over_the_agent(world):
     world.store.events.append("T-1", [events.message("customer", "hello")])
     run(world, [finished("RESOLVED")])
     assert world.store.tickets.get("T-1")["status"] == "ESCALATED"
+
+
+def test_the_approval_stays_on_the_ticket_after_the_approved_turn(world):
+    world.ticket(display_id="T-1001", status="PENDING_APPROVAL", approval_id="A-1")
+    world.store.approvals.create("T-1", "O-1", "REFUND", 480, "cracked")
+    approval_id = world.store.approvals.list_by_status("PENDING")[0]["approval_id"]
+    world.store.tickets.update("T-1", {"approval_id": approval_id})
+    world.store.approvals.decide(approval_id, True, "Priya", "")
+    work = {"ticket_id": "T-1", "kind": "approval_decision", "ref": {"approval_id": approval_id}}
+    run(world, [finished("RESOLVED")], work=work)
+    assert world.store.tickets.get("T-1")["approval_id"] == approval_id
