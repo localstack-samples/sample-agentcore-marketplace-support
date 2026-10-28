@@ -55,7 +55,7 @@ class BoundToolset:
 
     def _bind(self, gateway_tool) -> PythonAgentTool:
         name = model_name(gateway_tool.name)
-        spec = {
+        tool_spec = {
             "name": name,
             "description": gateway_tool.description or name,
             "inputSchema": {"json": unbound_schema(gateway_tool.input_schema)},
@@ -64,7 +64,7 @@ class BoundToolset:
         async def call(tool_use: dict, **state: Any) -> dict:
             return await self._call(gateway_tool.name, tool_use, state)
 
-        return PythonAgentTool(name, spec, call)
+        return PythonAgentTool(name, tool_spec, call)
 
     async def _call(self, gateway_name: str, tool_use: dict, state: dict) -> dict:
         self._calls += 1

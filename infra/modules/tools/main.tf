@@ -53,8 +53,8 @@ locals {
     knowledge = { targets = ["knowledge"], writes_labels = false }
   }
   targets = merge([
-    for function, spec in local.functions : {
-      for target in spec.targets : target => {
+    for function, settings in local.functions : {
+      for target in settings.targets : target => {
         lambda_arn = module.function[function].arn
         tools      = jsondecode(file("${path.module}/schemas/${target}.json"))
       }
