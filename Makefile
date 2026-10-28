@@ -12,6 +12,16 @@ endif
 TF_DIR := infra
 TF := $(if $(filter aws,$(TARGET)),terraform,tflocal)
 TF_VARS := -var target=$(TARGET) -var region=$(AWS_REGION) $(if $(MODEL_ID),-var model_id=$(MODEL_ID))
+
+# LocalStack runs on 4566 by default; set LOCALSTACK_ENDPOINT when it listens elsewhere.
+LOCALSTACK_ENDPOINT ?= http://localhost.localstack.cloud:4566
+ifeq ($(TARGET),localstack)
+export AWS_ENDPOINT_URL := $(LOCALSTACK_ENDPOINT)
+export AWS_ACCESS_KEY_ID := test
+export AWS_SECRET_ACCESS_KEY := test
+unexport AWS_PROFILE
+TF_VARS += -var localstack_endpoint=$(LOCALSTACK_ENDPOINT)
+endif
 LAYER_DIR := build/layer/python
 
 .PHONY: usage check install unit lint agent-requirements build deploy seed test burst demo-reset web web-dev destroy outputs

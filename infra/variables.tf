@@ -9,6 +9,12 @@ variable "target" {
   }
 }
 
+variable "localstack_endpoint" {
+  description = "LocalStack gateway as seen from this machine. Used only when target is localstack."
+  type        = string
+  default     = "http://localhost.localstack.cloud:4566"
+}
+
 variable "region" {
   type    = string
   default = "us-east-1"

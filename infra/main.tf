@@ -118,7 +118,7 @@ module "web" {
     region          = var.region
     userPoolId      = module.auth.user_pool_id
     webClientId     = module.auth.web_client_id
-    cognitoEndpoint = var.target == "aws" ? "https://cognito-idp.${var.region}.amazonaws.com/" : "http://localhost.localstack.cloud:4566/"
+    cognitoEndpoint = var.target == "aws" ? "https://cognito-idp.${var.region}.amazonaws.com/" : "${trimsuffix(var.localstack_endpoint, "/")}/"
     demoMode        = var.demo_mode
   }
 }

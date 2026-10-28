@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import os
 
 import stack
 
@@ -14,7 +15,7 @@ def main() -> None:
     endpoint = (
         f"https://cognito-idp.{outputs['region']}.amazonaws.com/"
         if target == "aws"
-        else "http://localhost.localstack.cloud:4566/"
+        else os.environ["AWS_ENDPOINT_URL"].rstrip("/") + "/"
     )
     config = {
         "apiUrl": outputs["api_url"],
