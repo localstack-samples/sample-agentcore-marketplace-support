@@ -25,8 +25,10 @@ def status_change(old: str, new: str, reason: str = "") -> dict[str, Any]:
 
 
 def from_agent(trace: dict[str, Any]) -> dict[str, Any]:
+    """The runtime app reports its own failures as {"error": ...} without a type."""
     payload = {key: value for key, value in trace.items() if key != "type"}
-    return staff_event(str(trace.get("type", "unknown")), payload, actor="ai")
+    default_type = "error" if "error" in trace else "unknown"
+    return staff_event(str(trace.get("type", default_type)), payload, actor="ai")
 
 
 def visible_to_customer(event: dict[str, Any]) -> bool:

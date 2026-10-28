@@ -141,3 +141,11 @@ def test_a_brief_request_escalates_a_ticket_whose_customer_asked_for_a_person(wo
     assert agent.calls and agent.calls[0][1]["kind"] == "brief_request"
     assert (stored["status"], stored["human_requested"]) == ("ESCALATED", False)
     assert stored["brief"]["summary"] == "needs review"
+
+
+def test_runtime_errors_without_a_type_are_stored_as_errors():
+    stored = events.from_agent(
+        {"error": "Unable to locate credentials", "error_type": "NoCredentialsError"}
+    )
+    assert stored["type"] == "error"
+    assert stored["payload"]["error_type"] == "NoCredentialsError"
