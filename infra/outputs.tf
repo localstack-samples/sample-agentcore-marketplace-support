@@ -55,7 +55,7 @@ output "api_url" {
 }
 
 output "site_url" {
-  value = module.web.url
+  value = local.site_url
 }
 
 output "site_bucket" {

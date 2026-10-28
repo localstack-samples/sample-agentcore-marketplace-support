@@ -2,6 +2,10 @@ locals {
   name           = var.project
   agentcore_name = replace(var.project, "-", "_")
   repo_root      = abspath("${path.module}/..")
+  localstack     = regex("^(?P<scheme>https?)://[^:/]+(?::(?P<port>[0-9]+))?", var.localstack_endpoint)
+  site_url = var.target == "aws" ? module.web.url : format(
+    "%s://%s:%s", local.localstack.scheme, module.web.domain_name, coalesce(local.localstack.port, "4566")
+  )
 }
 
 data "archive_file" "shared_layer" {
