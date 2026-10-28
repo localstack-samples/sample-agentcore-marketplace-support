@@ -31,7 +31,8 @@ def create_return(ctx: ToolContext, args: ToolArgs) -> ToolResult:
     label_url = ctx.save_label(rma["txn_id"], _label_text(order, item_id, rma["txn_id"]))
     return ok(
         {"rma_id": rma["txn_id"], "label_url": label_url, "refund_amount": quote["refund_amount"]},
-        "Return created. To refund now, call issue_refund with refund_amount.",
+        "Return created. Give the customer label_url exactly as written, including everything "
+        "after '?'. To refund now, call issue_refund with refund_amount.",
     )
 
 
