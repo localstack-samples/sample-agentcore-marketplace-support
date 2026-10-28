@@ -16,7 +16,9 @@ export default function ConsoleTicketPage() {
   const [resolve, setResolve] = useState(true);
   const [error, setError] = useState<string>();
   const suggested = details?.ticket.brief?.suggested_reply ?? "";
-  useEffect(() => setReply((current) => current || suggested), [suggested]);
+  useEffect(() => {
+    setReply((current) => current || suggested);
+  }, [suggested]);
   if (!details) return <p className="muted">Loading…</p>;
   const { ticket, customer, approval } = details;
   const act = async (action: () => Promise<unknown>) => {

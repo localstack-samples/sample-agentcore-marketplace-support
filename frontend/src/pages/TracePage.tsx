@@ -9,7 +9,10 @@ export default function TracePage() {
   const { events } = useEventLog(id, consoleApi.events, 1_000);
   const [bigScreen, setBigScreen] = useState(true);
   const end = useRef<HTMLDivElement>(null);
-  useEffect(() => end.current?.scrollIntoView({ behavior: "smooth" }), [events.length]);
+  // scrollIntoView returns a Promise in recent browsers, and an effect must not return one.
+  useEffect(() => {
+    end.current?.scrollIntoView({ behavior: "smooth" });
+  }, [events.length]);
   return (
     <div className="stack">
       <div className="row" style={{ justifyContent: "space-between" }}>
