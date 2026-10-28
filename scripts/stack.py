@@ -15,9 +15,9 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 
 @cache
 def outputs(target: str) -> dict:
-    terraform = "terraform" if target == "aws" else "tflocal"
+    terraform = ["terraform"] if target == "aws" else ["lstk", "--non-interactive", "terraform"]
     result = subprocess.run(
-        [terraform, f"-chdir={REPO_ROOT / 'infra'}", "output", "-json"],
+        [*terraform, f"-chdir={REPO_ROOT / 'infra'}", "output", "-json"],
         env={**os.environ, "TF_WORKSPACE": target},
         capture_output=True,
         text=True,

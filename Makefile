@@ -10,13 +10,14 @@ export OPENROUTER_API_KEY
 endif
 
 TF_DIR := infra
-TF := $(if $(filter aws,$(TARGET)),terraform,tflocal)
+TF := $(if $(filter aws,$(TARGET)),terraform,lstk --non-interactive terraform)
 TF_VARS := -var target=$(TARGET) -var region=$(AWS_REGION) $(if $(MODEL_ID),-var model_id=$(MODEL_ID))
 
 # LocalStack runs on 4566 by default; set LOCALSTACK_ENDPOINT when it listens elsewhere.
 LOCALSTACK_ENDPOINT ?= http://localhost.localstack.cloud:4566
 ifeq ($(TARGET),localstack)
 export AWS_ENDPOINT_URL := $(LOCALSTACK_ENDPOINT)
+export LSTK_ENDPOINT_URL := $(LOCALSTACK_ENDPOINT)
 export AWS_ACCESS_KEY_ID := test
 export AWS_SECRET_ACCESS_KEY := test
 unexport AWS_PROFILE
@@ -30,7 +31,7 @@ usage:  ## Show the available targets
 	@grep -hE '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  %-14s %s\n", $$1, $$2}'
 
 check:  ## Check that the required tools are installed
-	@for tool in uv terraform docker node npm aws; do \
+	@for tool in uv terraform lstk docker node npm aws; do \
 		command -v $$tool >/dev/null || { echo "missing: $$tool"; exit 1; }; \
 	done; echo "all tools found"
 
