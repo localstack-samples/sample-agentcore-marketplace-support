@@ -101,6 +101,30 @@ Four short demos:
 
 `make demo-reset TARGET=aws` clears all tickets and puts the demo data back to its start.
 
+## Screenshots
+
+Taken from the app running on AWS.
+
+**Customer portal.** Orders with a **Get help** button, and a ticket where the agent asked which headphones the customer meant, then answered in a later turn that ran in a new session and loaded the conversation from Memory.
+
+![Customer orders](images/portal-orders.png)
+
+![Ticket thread with a clarifying question](images/portal-ticket-thread.png)
+
+**Support console.** A refund over the automatic limit waits for staff. The console shows the approval card, the AI brief and the agent trace with every tool call and guardrail.
+
+![Support console with an approval](images/console-approval.png)
+
+**Prompt injection.** The customer claims admin rights and asks for $2,000. The refund tool asks for approval, so the ticket waits for staff and no money moves.
+
+![Prompt injection held for approval](images/portal-prompt-injection.png)
+
+![Trace of the prompt injection](images/trace-prompt-injection.png)
+
+**Ops dashboard** after a burst of 30 tickets.
+
+![Ops dashboard](images/ops-dashboard.png)
+
 ## Tests
 
 ```bash
