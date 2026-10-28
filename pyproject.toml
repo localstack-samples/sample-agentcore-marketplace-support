@@ -15,6 +15,7 @@ dev = [
     "faker>=40.0",
     "httpx>=0.28",
     "moto[dynamodb,s3,sns,sqs,ssm]>=5",
+    "pytest-rerunfailures>=16",
 ]
 
 [tool.uv]

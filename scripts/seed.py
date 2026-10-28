@@ -69,6 +69,19 @@ def load_catalog(store: Store, now: datetime) -> None:
         store.seller_cases.put(seller_case_item(case, now))
 
 
+def reset_orders(target: str, order_ids: set[str]) -> None:
+    """Puts the given orders back to their seed state and removes their transactions."""
+    store, now = stack.store(target), utc_now()
+    table = f"{stack.outputs(target)['table_prefix']}transactions"
+    dynamodb = stack.client(target, "dynamodb")
+    for order in read("orders.json"):
+        if order["order_id"] not in order_ids:
+            continue
+        store.orders.put(order_item(order, now))
+        for entry in store.ledger.for_order(order["order_id"]):
+            dynamodb.delete_item(TableName=table, Key={"txn_id": {"S": entry["txn_id"]}})
+
+
 def load_earlier_tickets(store: Store, now: datetime) -> None:
     for earlier in read("earlier_tickets.json"):
         created = to_iso(now - timedelta(days=float(earlier["created_days_ago"])))
