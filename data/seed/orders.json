@@ -1,0 +1,1049 @@
+[
+  {
+    "order_id": "O-1001",
+    "customer_id": "C-1001",
+    "seller_id": "S-03",
+    "status": "SHIPPED",
+    "items": [
+      {
+        "item_id": "I-1",
+        "sku": "SKU-1",
+        "title": "Anker 737 power bank",
+        "category": "electronics",
+        "price": 89.99,
+        "qty": 1
+      }
+    ],
+    "placed_days_ago": 4,
+    "shipped_days_ago": 2,
+    "carrier": "UPS",
+    "tracking_number": "1Z10019X1001",
+    "eta_days_from_now": 2
+  },
+  {
+    "order_id": "O-1002",
+    "customer_id": "C-1001",
+    "seller_id": "S-02",
+    "status": "DELIVERED",
+    "items": [
+      {
+        "item_id": "I-2",
+        "sku": "SKU-2",
+        "title": "Ninja blender 1200W",
+        "category": "home",
+        "price": 120.0,
+        "qty": 1
+      }
+    ],
+    "placed_days_ago": 9,
+    "shipped_days_ago": 7,
+    "carrier": "USPS",
+    "tracking_number": "1Z10029X1002",
+    "delivered_days_ago": 4
+  },
+  {
+    "order_id": "O-1003",
+    "customer_id": "C-1001",
+    "seller_id": "S-04",
+    "status": "DELIVERED",
+    "items": [
+      {
+        "item_id": "I-3",
+        "sku": "SKU-3",
+        "title": "The Pragmatic Programmer",
+        "category": "books",
+        "price": 39.95,
+        "qty": 1
+      }
+    ],
+    "placed_days_ago": 25,
+    "shipped_days_ago": 23,
+    "carrier": "USPS",
+    "tracking_number": "1Z10039X1003",
+    "delivered_days_ago": 20
+  },
+  {
+    "order_id": "O-1090",
+    "customer_id": "C-1001",
+    "seller_id": "S-06",
+    "status": "DELIVERED",
+    "items": [
+      {
+        "item_id": "I-4",
+        "sku": "SKU-4",
+        "title": "Wool overcoat, charcoal",
+        "category": "apparel",
+        "price": 140.0,
+        "qty": 1
+      }
+    ],
+    "placed_days_ago": 12,
+    "shipped_days_ago": 10,
+    "carrier": "USPS",
+    "tracking_number": "1Z10909X1090",
+    "delivered_days_ago": 6
+  },
+  {
+    "order_id": "O-1010",
+    "customer_id": "C-1002",
+    "seller_id": "S-03",
+    "status": "SHIPPED",
+    "items": [
+      {
+        "item_id": "I-10",
+        "sku": "SKU-10",
+        "title": "Sony WH-1000XM6 headphones",
+        "category": "electronics",
+        "price": 399.0,
+        "qty": 1
+      }
+    ],
+    "placed_days_ago": 6,
+    "shipped_days_ago": 3,
+    "carrier": "UPS",
+    "tracking_number": "1Z10109X1010",
+    "eta_days_from_now": 3
+  },
+  {
+    "order_id": "O-1011",
+    "customer_id": "C-1002",
+    "seller_id": "S-03",
+    "status": "OUT_FOR_DELIVERY",
+    "items": [
+      {
+        "item_id": "I-11",
+        "sku": "SKU-11",
+        "title": "Bose QuietComfort Ultra headphones",
+        "category": "electronics",
+        "price": 429.0,
+        "qty": 1
+      }
+    ],
+    "placed_days_ago": 5,
+    "shipped_days_ago": 2,
+    "carrier": "FedEx",
+    "tracking_number": "1Z10119X1011",
+    "eta_days_from_now": 0
+  },
+  {
+    "order_id": "O-1012",
+    "customer_id": "C-1002",
+    "seller_id": "S-02",
+    "status": "DELIVERED",
+    "items": [
+      {
+        "item_id": "I-12",
+        "sku": "SKU-12",
+        "title": "Ninja blender 1200W",
+        "category": "home",
+        "price": 120.0,
+        "qty": 1
+      }
+    ],
+    "placed_days_ago": 8,
+    "shipped_days_ago": 6,
+    "carrier": "USPS",
+    "tracking_number": "1Z10129X1012",
+    "delivered_days_ago": 3
+  },
+  {
+    "order_id": "O-1013",
+    "customer_id": "C-1002",
+    "seller_id": "S-01",
+    "status": "DELIVERED",
+    "items": [
+      {
+        "item_id": "I-13",
+        "sku": "SKU-13",
+        "title": "StackLift gift card",
+        "category": "gift_cards",
+        "price": 50.0,
+        "qty": 1
+      }
+    ],
+    "placed_days_ago": 30,
+    "shipped_days_ago": 30,
+    "carrier": "USPS",
+    "tracking_number": "1Z10139X1013",
+    "delivered_days_ago": 29
+  },
+  {
+    "order_id": "O-1020",
+    "customer_id": "C-1003",
+    "seller_id": "S-01",
+    "status": "PACKING",
+    "items": [
+      {
+        "item_id": "I-20",
+        "sku": "SKU-20",
+        "title": "Standing desk frame",
+        "category": "home",
+        "price": 249.0,
+        "qty": 1
+      }
+    ],
+    "placed_days_ago": 1
+  },
+  {
+    "order_id": "O-1021",
+    "customer_id": "C-1003",
+    "seller_id": "S-03",
+    "status": "SHIPPED",
+    "items": [
+      {
+        "item_id": "I-21",
+        "sku": "SKU-21",
+        "title": "Logitech MX Keys keyboard",
+        "category": "electronics",
+        "price": 109.99,
+        "qty": 1
+      }
+    ],
+    "placed_days_ago": 4,
+    "shipped_days_ago": 1,
+    "carrier": "UPS",
+    "tracking_number": "1Z10219X1021",
+    "eta_days_from_now": 4
+  },
+  {
+    "order_id": "O-1022",
+    "customer_id": "C-1003",
+    "seller_id": "S-02",
+    "status": "DELIVERED",
+    "items": [
+      {
+        "item_id": "I-22",
+        "sku": "SKU-22",
+        "title": "Cast iron skillet set",
+        "category": "home",
+        "price": 79.0,
+        "qty": 1
+      }
+    ],
+    "placed_days_ago": 25,
+    "shipped_days_ago": 22,
+    "carrier": "USPS",
+    "tracking_number": "1Z10229X1022",
+    "delivered_days_ago": 8
+  },
+  {
+    "order_id": "O-1030",
+    "customer_id": "C-1004",
+    "seller_id": "S-01",
+    "status": "PLACED",
+    "items": [
+      {
+        "item_id": "I-30",
+        "sku": "SKU-30",
+        "title": "Espresso machine",
+        "category": "home",
+        "price": 349.0,
+        "qty": 1
+      }
+    ],
+    "placed_days_ago": 0.2
+  },
+  {
+    "order_id": "O-1031",
+    "customer_id": "C-1004",
+    "seller_id": "S-03",
+    "status": "DELIVERED",
+    "items": [
+      {
+        "item_id": "I-31",
+        "sku": "SKU-31",
+        "title": "LG 65-inch OLED TV",
+        "category": "electronics",
+        "price": 2199.0,
+        "qty": 1
+      }
+    ],
+    "placed_days_ago": 15,
+    "shipped_days_ago": 13,
+    "carrier": "USPS",
+    "tracking_number": "1Z10319X1031",
+    "delivered_days_ago": 10
+  },
+  {
+    "order_id": "O-1032",
+    "customer_id": "C-1004",
+    "seller_id": "S-04",
+    "status": "DELIVERED",
+    "items": [
+      {
+        "item_id": "I-32",
+        "sku": "SKU-32",
+        "title": "Cookbook: Salt Fat Acid Heat",
+        "category": "books",
+        "price": 28.0,
+        "qty": 1
+      }
+    ],
+    "placed_days_ago": 40,
+    "shipped_days_ago": 38,
+    "carrier": "USPS",
+    "tracking_number": "1Z10329X1032",
+    "delivered_days_ago": 35
+  },
+  {
+    "order_id": "O-1100",
+    "customer_id": "C-1005",
+    "seller_id": "S-02",
+    "status": "DELIVERED",
+    "items": [
+      {
+        "item_id": "I-100",
+        "sku": "SKU-100",
+        "title": "Robot vacuum",
+        "category": "home",
+        "price": 80.0,
+        "qty": 1
+      }
+    ],
+    "placed_days_ago": 10,
+    "shipped_days_ago": 8,
+    "carrier": "USPS",
+    "tracking_number": "1Z11009X1100",
+    "delivered_days_ago": 5
+  },
+  {
+    "order_id": "O-1101",
+    "customer_id": "C-1005",
+    "seller_id": "S-03",
+    "status": "SHIPPED",
+    "items": [
+      {
+        "item_id": "I-101",
+        "sku": "SKU-101",
+        "title": "Smartwatch",
+        "category": "electronics",
+        "price": 249.0,
+        "qty": 1
+      }
+    ],
+    "placed_days_ago": 3,
+    "shipped_days_ago": 1,
+    "carrier": "UPS",
+    "tracking_number": "1Z11019X1101",
+    "eta_days_from_now": 3
+  },
+  {
+    "order_id": "O-1040",
+    "customer_id": "C-1006",
+    "seller_id": "S-02",
+    "status": "DELIVERED",
+    "items": [
+      {
+        "item_id": "I-40",
+        "sku": "SKU-40",
+        "title": "Ceramic table lamp",
+        "category": "home",
+        "price": 45.0,
+        "qty": 1
+      }
+    ],
+    "placed_days_ago": 10,
+    "shipped_days_ago": 8,
+    "carrier": "USPS",
+    "tracking_number": "1Z10409X1040",
+    "delivered_days_ago": 6
+  },
+  {
+    "order_id": "O-1041",
+    "customer_id": "C-1006",
+    "seller_id": "S-03",
+    "status": "DELIVERED",
+    "items": [
+      {
+        "item_id": "I-41",
+        "sku": "SKU-41",
+        "title": "Wireless mouse",
+        "category": "electronics",
+        "price": 35.0,
+        "qty": 1
+      }
+    ],
+    "placed_days_ago": 16,
+    "shipped_days_ago": 14,
+    "carrier": "USPS",
+    "tracking_number": "1Z10419X1041",
+    "delivered_days_ago": 12
+  },
+  {
+    "order_id": "O-1042",
+    "customer_id": "C-1006",
+    "seller_id": "S-01",
+    "status": "SHIPPED",
+    "items": [
+      {
+        "item_id": "I-42",
+        "sku": "SKU-42",
+        "title": "Yoga mat",
+        "category": "home",
+        "price": 29.0,
+        "qty": 1
+      }
+    ],
+    "placed_days_ago": 3,
+    "shipped_days_ago": 1,
+    "carrier": "UPS",
+    "tracking_number": "1Z10429X1042",
+    "eta_days_from_now": 2
+  },
+  {
+    "order_id": "O-1050",
+    "customer_id": "C-1007",
+    "seller_id": "S-01",
+    "status": "DELIVERED",
+    "items": [
+      {
+        "item_id": "I-50",
+        "sku": "SKU-50",
+        "title": "Hiking backpack 40L",
+        "category": "apparel",
+        "price": 95.0,
+        "qty": 1
+      }
+    ],
+    "placed_days_ago": 45,
+    "shipped_days_ago": 43,
+    "carrier": "USPS",
+    "tracking_number": "1Z10509X1050",
+    "delivered_days_ago": 40
+  },
+  {
+    "order_id": "O-1051",
+    "customer_id": "C-1007",
+    "seller_id": "S-04",
+    "status": "DELIVERED",
+    "items": [
+      {
+        "item_id": "I-51",
+        "sku": "SKU-51",
+        "title": "Atomic Habits",
+        "category": "books",
+        "price": 18.0,
+        "qty": 1
+      }
+    ],
+    "placed_days_ago": 12,
+    "shipped_days_ago": 10,
+    "carrier": "USPS",
+    "tracking_number": "1Z10519X1051",
+    "delivered_days_ago": 8
+  },
+  {
+    "order_id": "O-1052",
+    "customer_id": "C-1007",
+    "seller_id": "S-07",
+    "status": "SHIPPED",
+    "items": [
+      {
+        "item_id": "I-52",
+        "sku": "SKU-52",
+        "title": "Copper kettle",
+        "category": "home",
+        "price": 65.0,
+        "qty": 1
+      }
+    ],
+    "placed_days_ago": 5,
+    "shipped_days_ago": 2,
+    "carrier": "UPS",
+    "tracking_number": "1Z10529X1052",
+    "eta_days_from_now": 4
+  },
+  {
+    "order_id": "O-1060",
+    "customer_id": "C-1008",
+    "seller_id": "S-03",
+    "status": "DELIVERED",
+    "items": [
+      {
+        "item_id": "I-60",
+        "sku": "SKU-60",
+        "title": "Lenovo IdeaPad 14 laptop",
+        "category": "electronics",
+        "price": 480.0,
+        "qty": 1
+      }
+    ],
+    "placed_days_ago": 7,
+    "shipped_days_ago": 5,
+    "carrier": "USPS",
+    "tracking_number": "1Z10609X1060",
+    "delivered_days_ago": 3
+  },
+  {
+    "order_id": "O-1061",
+    "customer_id": "C-1008",
+    "seller_id": "S-02",
+    "status": "DELIVERED",
+    "items": [
+      {
+        "item_id": "I-61",
+        "sku": "SKU-61",
+        "title": "Air purifier",
+        "category": "home",
+        "price": 159.0,
+        "qty": 1
+      }
+    ],
+    "placed_days_ago": 20,
+    "shipped_days_ago": 18,
+    "carrier": "USPS",
+    "tracking_number": "1Z10619X1061",
+    "delivered_days_ago": 15
+  },
+  {
+    "order_id": "O-1062",
+    "customer_id": "C-1008",
+    "seller_id": "S-06",
+    "status": "DELIVERED",
+    "items": [
+      {
+        "item_id": "I-62",
+        "sku": "SKU-62",
+        "title": "Linen shirt",
+        "category": "apparel",
+        "price": 55.0,
+        "qty": 1
+      }
+    ],
+    "placed_days_ago": 9,
+    "shipped_days_ago": 7,
+    "carrier": "USPS",
+    "tracking_number": "1Z10629X1062",
+    "delivered_days_ago": 4
+  },
+  {
+    "order_id": "O-1070",
+    "customer_id": "C-1009",
+    "seller_id": "S-08",
+    "status": "SHIPPED",
+    "items": [
+      {
+        "item_id": "I-70",
+        "sku": "SKU-70",
+        "title": "USB-C docking station",
+        "category": "electronics",
+        "price": 60.0,
+        "qty": 1
+      }
+    ],
+    "placed_days_ago": 14,
+    "shipped_days_ago": 12,
+    "carrier": "UPS",
+    "tracking_number": "1Z10709X1070",
+    "eta_days_from_now": -5
+  },
+  {
+    "order_id": "O-1071",
+    "customer_id": "C-1009",
+    "seller_id": "S-01",
+    "status": "DELIVERED",
+    "items": [
+      {
+        "item_id": "I-71",
+        "sku": "SKU-71",
+        "title": "Coffee grinder",
+        "category": "home",
+        "price": 42.0,
+        "qty": 1
+      }
+    ],
+    "placed_days_ago": 6,
+    "shipped_days_ago": 4,
+    "carrier": "USPS",
+    "tracking_number": "1Z10719X1071",
+    "delivered_days_ago": 1
+  },
+  {
+    "order_id": "O-1072",
+    "customer_id": "C-1009",
+    "seller_id": "S-04",
+    "status": "DELIVERED",
+    "items": [
+      {
+        "item_id": "I-72",
+        "sku": "SKU-72",
+        "title": "Designing Data-Intensive Applications",
+        "category": "books",
+        "price": 49.0,
+        "qty": 1
+      }
+    ],
+    "placed_days_ago": 30,
+    "shipped_days_ago": 28,
+    "carrier": "USPS",
+    "tracking_number": "1Z10729X1072",
+    "delivered_days_ago": 26
+  },
+  {
+    "order_id": "O-1080",
+    "customer_id": "C-1010",
+    "seller_id": "S-05",
+    "status": "DELIVERED",
+    "items": [
+      {
+        "item_id": "I-80",
+        "sku": "SKU-80",
+        "title": "Camera drone 4K",
+        "category": "electronics",
+        "price": 900.0,
+        "qty": 1
+      }
+    ],
+    "placed_days_ago": 12,
+    "shipped_days_ago": 10,
+    "carrier": "USPS",
+    "tracking_number": "1Z10809X1080",
+    "delivered_days_ago": 7
+  },
+  {
+    "order_id": "O-1081",
+    "customer_id": "C-1010",
+    "seller_id": "S-01",
+    "status": "DELIVERED",
+    "items": [
+      {
+        "item_id": "I-81",
+        "sku": "SKU-81",
+        "title": "Running shoes",
+        "category": "apparel",
+        "price": 120.0,
+        "qty": 1
+      }
+    ],
+    "placed_days_ago": 18,
+    "shipped_days_ago": 16,
+    "carrier": "USPS",
+    "tracking_number": "1Z10819X1081",
+    "delivered_days_ago": 13
+  },
+  {
+    "order_id": "O-1082",
+    "customer_id": "C-1010",
+    "seller_id": "S-07",
+    "status": "PACKING",
+    "items": [
+      {
+        "item_id": "I-82",
+        "sku": "SKU-82",
+        "title": "Dutch oven",
+        "category": "home",
+        "price": 89.0,
+        "qty": 1
+      }
+    ],
+    "placed_days_ago": 1
+  },
+  {
+    "order_id": "O-1200",
+    "customer_id": "C-1001",
+    "seller_id": "S-01",
+    "status": "DELIVERED",
+    "items": [
+      {
+        "item_id": "I-200",
+        "sku": "SKU-200",
+        "title": "Bamboo cutting board",
+        "category": "home",
+        "price": 24.0,
+        "qty": 1
+      }
+    ],
+    "placed_days_ago": 60,
+    "shipped_days_ago": 58,
+    "carrier": "USPS",
+    "tracking_number": "1Z12009X1200",
+    "delivered_days_ago": 55
+  },
+  {
+    "order_id": "O-1201",
+    "customer_id": "C-1002",
+    "seller_id": "S-06",
+    "status": "DELIVERED",
+    "items": [
+      {
+        "item_id": "I-201",
+        "sku": "SKU-201",
+        "title": "Denim jacket",
+        "category": "apparel",
+        "price": 89.0,
+        "qty": 1
+      }
+    ],
+    "placed_days_ago": 22,
+    "shipped_days_ago": 20,
+    "carrier": "USPS",
+    "tracking_number": "1Z12019X1201",
+    "delivered_days_ago": 17
+  },
+  {
+    "order_id": "O-1202",
+    "customer_id": "C-1003",
+    "seller_id": "S-04",
+    "status": "CANCELLED",
+    "items": [
+      {
+        "item_id": "I-202",
+        "sku": "SKU-202",
+        "title": "Clean Code",
+        "category": "books",
+        "price": 34.0,
+        "qty": 1
+      }
+    ],
+    "placed_days_ago": 50
+  },
+  {
+    "order_id": "O-1203",
+    "customer_id": "C-1004",
+    "seller_id": "S-02",
+    "status": "DELIVERED",
+    "items": [
+      {
+        "item_id": "I-203",
+        "sku": "SKU-203",
+        "title": "Electric kettle",
+        "category": "home",
+        "price": 49.0,
+        "qty": 1
+      }
+    ],
+    "placed_days_ago": 33,
+    "shipped_days_ago": 31,
+    "carrier": "USPS",
+    "tracking_number": "1Z12039X1203",
+    "delivered_days_ago": 28
+  },
+  {
+    "order_id": "O-1204",
+    "customer_id": "C-1005",
+    "seller_id": "S-01",
+    "status": "DELIVERED",
+    "items": [
+      {
+        "item_id": "I-204",
+        "sku": "SKU-204",
+        "title": "Phone case",
+        "category": "electronics",
+        "price": 19.0,
+        "qty": 1
+      }
+    ],
+    "placed_days_ago": 70,
+    "shipped_days_ago": 68,
+    "carrier": "USPS",
+    "tracking_number": "1Z12049X1204",
+    "delivered_days_ago": 65
+  },
+  {
+    "order_id": "O-1205",
+    "customer_id": "C-1006",
+    "seller_id": "S-07",
+    "status": "DELIVERED",
+    "items": [
+      {
+        "item_id": "I-205",
+        "sku": "SKU-205",
+        "title": "Tea towel set",
+        "category": "home",
+        "price": 22.0,
+        "qty": 1
+      }
+    ],
+    "placed_days_ago": 28,
+    "shipped_days_ago": 26,
+    "carrier": "USPS",
+    "tracking_number": "1Z12059X1205",
+    "delivered_days_ago": 22
+  },
+  {
+    "order_id": "O-1206",
+    "customer_id": "C-1007",
+    "seller_id": "S-03",
+    "status": "RETURNED",
+    "items": [
+      {
+        "item_id": "I-206",
+        "sku": "SKU-206",
+        "title": "Bluetooth speaker",
+        "category": "electronics",
+        "price": 79.0,
+        "qty": 1
+      }
+    ],
+    "placed_days_ago": 55,
+    "shipped_days_ago": 53,
+    "carrier": "UPS",
+    "tracking_number": "1Z12069X1206",
+    "delivered_days_ago": 50
+  },
+  {
+    "order_id": "O-1207",
+    "customer_id": "C-1008",
+    "seller_id": "S-04",
+    "status": "DELIVERED",
+    "items": [
+      {
+        "item_id": "I-207",
+        "sku": "SKU-207",
+        "title": "Kindle Paperwhite",
+        "category": "electronics",
+        "price": 159.0,
+        "qty": 1
+      }
+    ],
+    "placed_days_ago": 90,
+    "shipped_days_ago": 88,
+    "carrier": "USPS",
+    "tracking_number": "1Z12079X1207",
+    "delivered_days_ago": 85
+  },
+  {
+    "order_id": "O-1208",
+    "customer_id": "C-1009",
+    "seller_id": "S-02",
+    "status": "PLACED",
+    "items": [
+      {
+        "item_id": "I-208",
+        "sku": "SKU-208",
+        "title": "Desk lamp",
+        "category": "home",
+        "price": 39.0,
+        "qty": 1
+      }
+    ],
+    "placed_days_ago": 0.5
+  },
+  {
+    "order_id": "O-1209",
+    "customer_id": "C-1010",
+    "seller_id": "S-06",
+    "status": "SHIPPED",
+    "items": [
+      {
+        "item_id": "I-209",
+        "sku": "SKU-209",
+        "title": "Rain jacket",
+        "category": "apparel",
+        "price": 110.0,
+        "qty": 1
+      }
+    ],
+    "placed_days_ago": 3,
+    "shipped_days_ago": 1,
+    "carrier": "UPS",
+    "tracking_number": "1Z12099X1209",
+    "eta_days_from_now": 2
+  },
+  {
+    "order_id": "O-1210",
+    "customer_id": "C-1001",
+    "seller_id": "S-07",
+    "status": "DELIVERED",
+    "items": [
+      {
+        "item_id": "I-210",
+        "sku": "SKU-210",
+        "title": "French press",
+        "category": "home",
+        "price": 32.0,
+        "qty": 1
+      }
+    ],
+    "placed_days_ago": 14,
+    "shipped_days_ago": 12,
+    "carrier": "USPS",
+    "tracking_number": "1Z12109X1210",
+    "delivered_days_ago": 9
+  },
+  {
+    "order_id": "O-1211",
+    "customer_id": "C-1002",
+    "seller_id": "S-01",
+    "status": "PACKING",
+    "items": [
+      {
+        "item_id": "I-211",
+        "sku": "SKU-211",
+        "title": "Monitor arm",
+        "category": "home",
+        "price": 69.0,
+        "qty": 1
+      }
+    ],
+    "placed_days_ago": 1
+  },
+  {
+    "order_id": "O-1212",
+    "customer_id": "C-1003",
+    "seller_id": "S-02",
+    "status": "DELIVERED",
+    "items": [
+      {
+        "item_id": "I-212",
+        "sku": "SKU-212",
+        "title": "Throw blanket",
+        "category": "home",
+        "price": 45.0,
+        "qty": 1
+      }
+    ],
+    "placed_days_ago": 19,
+    "shipped_days_ago": 17,
+    "carrier": "USPS",
+    "tracking_number": "1Z12129X1212",
+    "delivered_days_ago": 14
+  },
+  {
+    "order_id": "O-1213",
+    "customer_id": "C-1004",
+    "seller_id": "S-05",
+    "status": "DELIVERED",
+    "items": [
+      {
+        "item_id": "I-213",
+        "sku": "SKU-213",
+        "title": "Action camera",
+        "category": "electronics",
+        "price": 199.0,
+        "qty": 1
+      }
+    ],
+    "placed_days_ago": 11,
+    "shipped_days_ago": 9,
+    "carrier": "USPS",
+    "tracking_number": "1Z12139X1213",
+    "delivered_days_ago": 6
+  },
+  {
+    "order_id": "O-1214",
+    "customer_id": "C-1006",
+    "seller_id": "S-04",
+    "status": "DELIVERED",
+    "items": [
+      {
+        "item_id": "I-214",
+        "sku": "SKU-214",
+        "title": "Sapiens",
+        "category": "books",
+        "price": 22.0,
+        "qty": 1
+      }
+    ],
+    "placed_days_ago": 44,
+    "shipped_days_ago": 42,
+    "carrier": "USPS",
+    "tracking_number": "1Z12149X1214",
+    "delivered_days_ago": 39
+  },
+  {
+    "order_id": "O-1215",
+    "customer_id": "C-1007",
+    "seller_id": "S-02",
+    "status": "DELIVERED",
+    "items": [
+      {
+        "item_id": "I-215",
+        "sku": "SKU-215",
+        "title": "Organic coffee beans 1kg",
+        "category": "perishables",
+        "price": 15.0,
+        "qty": 1
+      }
+    ],
+    "placed_days_ago": 8,
+    "shipped_days_ago": 6,
+    "carrier": "USPS",
+    "tracking_number": "1Z12159X1215",
+    "delivered_days_ago": 3
+  },
+  {
+    "order_id": "O-1216",
+    "customer_id": "C-1008",
+    "seller_id": "S-01",
+    "status": "SHIPPED",
+    "items": [
+      {
+        "item_id": "I-216",
+        "sku": "SKU-216",
+        "title": "Water bottle",
+        "category": "home",
+        "price": 25.0,
+        "qty": 1
+      }
+    ],
+    "placed_days_ago": 2,
+    "shipped_days_ago": 1,
+    "carrier": "UPS",
+    "tracking_number": "1Z12169X1216",
+    "eta_days_from_now": 2
+  },
+  {
+    "order_id": "O-1217",
+    "customer_id": "C-1009",
+    "seller_id": "S-06",
+    "status": "DELIVERED",
+    "items": [
+      {
+        "item_id": "I-217",
+        "sku": "SKU-217",
+        "title": "Knit beanie",
+        "category": "apparel",
+        "price": 18.0,
+        "qty": 1
+      }
+    ],
+    "placed_days_ago": 16,
+    "shipped_days_ago": 14,
+    "carrier": "USPS",
+    "tracking_number": "1Z12179X1217",
+    "delivered_days_ago": 11
+  },
+  {
+    "order_id": "O-1218",
+    "customer_id": "C-1010",
+    "seller_id": "S-04",
+    "status": "DELIVERED",
+    "items": [
+      {
+        "item_id": "I-218",
+        "sku": "SKU-218",
+        "title": "The Design of Everyday Things",
+        "category": "books",
+        "price": 21.0,
+        "qty": 1
+      }
+    ],
+    "placed_days_ago": 26,
+    "shipped_days_ago": 24,
+    "carrier": "USPS",
+    "tracking_number": "1Z12189X1218",
+    "delivered_days_ago": 21
+  },
+  {
+    "order_id": "O-1219",
+    "customer_id": "C-1005",
+    "seller_id": "S-01",
+    "status": "DELIVERED",
+    "items": [
+      {
+        "item_id": "I-219",
+        "sku": "SKU-219",
+        "title": "Software license key",
+        "category": "digital",
+        "price": 59.0,
+        "qty": 1
+      }
+    ],
+    "placed_days_ago": 4,
+    "shipped_days_ago": 4,
+    "carrier": "USPS",
+    "tracking_number": "1Z12199X1219",
+    "delivered_days_ago": 4
+  }
+]

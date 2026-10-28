@@ -1,0 +1,40 @@
+[
+  {
+    "case_id": "SC-1",
+    "order_id": "O-1070",
+    "status": "OPEN",
+    "opened_hours_ago": 72
+  },
+  {
+    "case_id": "SC-2",
+    "order_id": "O-1080",
+    "status": "OPEN",
+    "opened_hours_ago": 96
+  },
+  {
+    "case_id": "SC-3",
+    "order_id": "O-1090",
+    "status": "OPEN",
+    "opened_hours_ago": 10
+  },
+  {
+    "case_id": "SC-4",
+    "order_id": "O-1052",
+    "status": "OPEN",
+    "opened_hours_ago": 30,
+    "last_seller_response_hours_ago": 20
+  },
+  {
+    "case_id": "SC-5",
+    "order_id": "O-1062",
+    "status": "CLOSED",
+    "opened_hours_ago": 200
+  },
+  {
+    "case_id": "SC-6",
+    "order_id": "O-1213",
+    "status": "OPEN",
+    "opened_hours_ago": 60,
+    "last_seller_response_hours_ago": 55
+  }
+]

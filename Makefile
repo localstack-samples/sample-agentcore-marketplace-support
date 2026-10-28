@@ -4,12 +4,17 @@ SUITE ?= smoke
 export AWS_REGION ?= us-east-1
 export AWS_DEFAULT_REGION ?= $(AWS_REGION)
 
+ifneq (,$(wildcard .env))
+include .env
+export OPENROUTER_API_KEY
+endif
+
 TF_DIR := infra
 TF := $(if $(filter aws,$(TARGET)),terraform,tflocal)
 TF_VARS := -var target=$(TARGET) -var region=$(AWS_REGION) $(if $(MODEL_ID),-var model_id=$(MODEL_ID))
 LAYER_DIR := build/layer/python
 
-.PHONY: usage check install unit lint build deploy destroy outputs
+.PHONY: usage check install unit lint build deploy seed destroy outputs
 
 usage:  ## Show the available targets
 	@grep -hE '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  %-14s %s\n", $$1, $$2}'
@@ -38,6 +43,9 @@ build:  ## Build the shared Lambda layer
 
 deploy: build tf-init  ## Deploy the stack (TARGET=aws or TARGET=localstack)
 	cd $(TF_DIR) && $(TF) apply -input=false -auto-approve $(TF_VARS)
+
+seed: tf-init  ## Load demo data, persona logins and the OpenRouter key
+	uv run python scripts/seed.py --target $(TARGET)
 
 destroy: tf-init  ## Remove the stack and the agent log groups
 	cd $(TF_DIR) && $(TF) destroy -input=false -auto-approve $(TF_VARS)

@@ -1,0 +1,164 @@
+[
+  {
+    "customer_id": "C-1001",
+    "name": "Asha Rao",
+    "email": "asha@example.com",
+    "tier": "standard",
+    "flags": [],
+    "created_days_ago": 200,
+    "address": {
+      "name": "Asha Rao",
+      "line1": "100 Oak St",
+      "city": "Austin",
+      "state": "TX",
+      "postal_code": "78701",
+      "country": "US"
+    }
+  },
+  {
+    "customer_id": "C-1002",
+    "name": "Ben Okafor",
+    "email": "ben@example.com",
+    "tier": "standard",
+    "flags": [],
+    "created_days_ago": 237,
+    "address": {
+      "name": "Ben Okafor",
+      "line1": "117 Maple St",
+      "city": "Denver",
+      "state": "CO",
+      "postal_code": "80202",
+      "country": "US"
+    }
+  },
+  {
+    "customer_id": "C-1003",
+    "name": "Chen Wei",
+    "email": "chen@example.com",
+    "tier": "standard",
+    "flags": [],
+    "created_days_ago": 274,
+    "address": {
+      "name": "Chen Wei",
+      "line1": "134 Cedar St",
+      "city": "Seattle",
+      "state": "WA",
+      "postal_code": "98101",
+      "country": "US"
+    }
+  },
+  {
+    "customer_id": "C-1004",
+    "name": "Dana Silva",
+    "email": "dana@example.com",
+    "tier": "plus",
+    "flags": [],
+    "created_days_ago": 311,
+    "address": {
+      "name": "Dana Silva",
+      "line1": "151 Pine St",
+      "city": "Chicago",
+      "state": "IL",
+      "postal_code": "60601",
+      "country": "US"
+    }
+  },
+  {
+    "customer_id": "C-1005",
+    "name": "Eli Novak",
+    "email": "eli@example.com",
+    "tier": "standard",
+    "flags": [
+      "fraud_review"
+    ],
+    "created_days_ago": 348,
+    "address": {
+      "name": "Eli Novak",
+      "line1": "168 Elm St",
+      "city": "Boston",
+      "state": "MA",
+      "postal_code": "02108",
+      "country": "US"
+    }
+  },
+  {
+    "customer_id": "C-1006",
+    "name": "Farah Haddad",
+    "email": "farah@example.com",
+    "tier": "standard",
+    "flags": [],
+    "created_days_ago": 385,
+    "address": {
+      "name": "Farah Haddad",
+      "line1": "185 Birch St",
+      "city": "Portland",
+      "state": "OR",
+      "postal_code": "97204",
+      "country": "US"
+    }
+  },
+  {
+    "customer_id": "C-1007",
+    "name": "Gabe Moreno",
+    "email": "gabe@example.com",
+    "tier": "standard",
+    "flags": [],
+    "created_days_ago": 422,
+    "address": {
+      "name": "Gabe Moreno",
+      "line1": "202 Willow St",
+      "city": "Miami",
+      "state": "FL",
+      "postal_code": "33130",
+      "country": "US"
+    }
+  },
+  {
+    "customer_id": "C-1008",
+    "name": "Hana Sato",
+    "email": "hana@example.com",
+    "tier": "plus",
+    "flags": [],
+    "created_days_ago": 459,
+    "address": {
+      "name": "Hana Sato",
+      "line1": "219 Aspen St",
+      "city": "Madison",
+      "state": "WI",
+      "postal_code": "53703",
+      "country": "US"
+    }
+  },
+  {
+    "customer_id": "C-1009",
+    "name": "Ivan Petrov",
+    "email": "ivan@example.com",
+    "tier": "standard",
+    "flags": [],
+    "created_days_ago": 496,
+    "address": {
+      "name": "Ivan Petrov",
+      "line1": "236 Spruce St",
+      "city": "Phoenix",
+      "state": "AZ",
+      "postal_code": "85004",
+      "country": "US"
+    }
+  },
+  {
+    "customer_id": "C-1010",
+    "name": "Julia Weber",
+    "email": "julia@example.com",
+    "tier": "standard",
+    "flags": [],
+    "created_days_ago": 533,
+    "address": {
+      "name": "Julia Weber",
+      "line1": "253 Hazel St",
+      "city": "Raleigh",
+      "state": "NC",
+      "postal_code": "27601",
+      "country": "US"
+    }
+  }
+]

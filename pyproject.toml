@@ -43,4 +43,4 @@ target-version = "py313"
 select = ["E", "F", "I", "B", "UP", "SIM"]
 
 [tool.ruff.lint.isort]
-known-first-party = ["stacklift", "support_agent", "conftest"]
+known-first-party = ["stacklift", "support_agent", "conftest", "stack"]

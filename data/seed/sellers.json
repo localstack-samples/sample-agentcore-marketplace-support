@@ -1,0 +1,62 @@
+[
+  {
+    "seller_id": "S-01",
+    "name": "StackLift Essentials",
+    "fulfillment": "MARKETPLACE",
+    "rating": 4.8
+  },
+  {
+    "seller_id": "S-02",
+    "name": "BrightHome",
+    "fulfillment": "MARKETPLACE",
+    "rating": 4.6
+  },
+  {
+    "seller_id": "S-03",
+    "name": "Northwind Electronics",
+    "fulfillment": "MARKETPLACE",
+    "rating": 4.7
+  },
+  {
+    "seller_id": "S-04",
+    "name": "Paper Lantern Books",
+    "fulfillment": "MARKETPLACE",
+    "rating": 4.9
+  },
+  {
+    "seller_id": "S-05",
+    "name": "Gadget Grove",
+    "fulfillment": "SELLER",
+    "rating": 4.2,
+    "return_window_days": 14,
+    "restocking_fee_pct": 15,
+    "response_sla_hours": 48
+  },
+  {
+    "seller_id": "S-06",
+    "name": "Urban Threads",
+    "fulfillment": "SELLER",
+    "rating": 4.5,
+    "return_window_days": 45,
+    "restocking_fee_pct": 0,
+    "response_sla_hours": 48
+  },
+  {
+    "seller_id": "S-07",
+    "name": "Copper Kettle Co.",
+    "fulfillment": "SELLER",
+    "rating": 4.4,
+    "return_window_days": 30,
+    "restocking_fee_pct": 10,
+    "response_sla_hours": 48
+  },
+  {
+    "seller_id": "S-08",
+    "name": "Pixel Parts Direct",
+    "fulfillment": "SELLER",
+    "rating": 3.1,
+    "return_window_days": 14,
+    "restocking_fee_pct": 15,
+    "response_sla_hours": 48
+  }
+]

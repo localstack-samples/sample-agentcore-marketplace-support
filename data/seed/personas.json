@@ -1,0 +1,77 @@
+{
+  "demo_password": "StackLift-Demo-2026",
+  "personas": [
+    {
+      "username": "asha@example.com",
+      "name": "Asha Rao",
+      "group": "customers",
+      "customer_id": "C-1001"
+    },
+    {
+      "username": "ben@example.com",
+      "name": "Ben Okafor",
+      "group": "customers",
+      "customer_id": "C-1002"
+    },
+    {
+      "username": "chen@example.com",
+      "name": "Chen Wei",
+      "group": "customers",
+      "customer_id": "C-1003"
+    },
+    {
+      "username": "dana@example.com",
+      "name": "Dana Silva",
+      "group": "customers",
+      "customer_id": "C-1004"
+    },
+    {
+      "username": "eli@example.com",
+      "name": "Eli Novak",
+      "group": "customers",
+      "customer_id": "C-1005"
+    },
+    {
+      "username": "farah@example.com",
+      "name": "Farah Haddad",
+      "group": "customers",
+      "customer_id": "C-1006"
+    },
+    {
+      "username": "gabe@example.com",
+      "name": "Gabe Moreno",
+      "group": "customers",
+      "customer_id": "C-1007"
+    },
+    {
+      "username": "hana@example.com",
+      "name": "Hana Sato",
+      "group": "customers",
+      "customer_id": "C-1008"
+    },
+    {
+      "username": "ivan@example.com",
+      "name": "Ivan Petrov",
+      "group": "customers",
+      "customer_id": "C-1009"
+    },
+    {
+      "username": "julia@example.com",
+      "name": "Julia Weber",
+      "group": "customers",
+      "customer_id": "C-1010"
+    },
+    {
+      "username": "priya@stacklift.example",
+      "name": "Priya",
+      "group": "staff",
+      "title": "Support lead"
+    },
+    {
+      "username": "marco@stacklift.example",
+      "name": "Marco",
+      "group": "staff",
+      "title": "Support agent"
+    }
+  ]
+}
