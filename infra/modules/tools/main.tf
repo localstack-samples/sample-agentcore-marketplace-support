@@ -38,6 +38,7 @@ data "aws_region" "current" {}
 data "aws_caller_identity" "current" {}
 
 locals {
+  rules_arn  = "arn:aws:ssm:${data.aws_region.current.region}:${data.aws_caller_identity.current.account_id}:parameter${var.data.rules_path}"
   table_arns = flatten([for arn in values(var.data.table_arns) : [arn, "${arn}/index/*"]])
   environment = {
     TABLE_PREFIX    = var.data.table_prefix
@@ -71,7 +72,7 @@ data "aws_iam_policy_document" "tool" {
 
   statement {
     actions   = ["ssm:GetParametersByPath"]
-    resources = ["arn:aws:ssm:${data.aws_region.current.region}:${data.aws_caller_identity.current.account_id}:parameter${var.data.rules_path}"]
+    resources = ["${local.rules_arn}", "${local.rules_arn}/*"]
   }
 
   statement {

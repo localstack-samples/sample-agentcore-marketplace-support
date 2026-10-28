@@ -49,3 +49,31 @@ output "runtime_arn" {
 output "memory_id" {
   value = module.agent.memory_id
 }
+
+output "api_url" {
+  value = module.api.url
+}
+
+output "site_url" {
+  value = module.web.url
+}
+
+output "site_bucket" {
+  value = module.web.bucket
+}
+
+output "distribution_id" {
+  value = module.web.distribution_id
+}
+
+output "work_queue_url" {
+  value = module.pipeline.work_queue_url
+}
+
+output "notifications_topic_arn" {
+  value = module.notify.topic_arn
+}
+
+output "content_bucket" {
+  value = module.data.content_bucket
+}

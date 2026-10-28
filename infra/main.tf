@@ -68,3 +68,56 @@ module "agent" {
     scope             = module.auth.tools_scope
   }
 }
+
+module "notify" {
+  source             = "./modules/notify"
+  name               = local.name
+  notification_email = var.notification_email
+}
+
+module "pipeline" {
+  source              = "./modules/pipeline"
+  name                = local.name
+  repo_root           = local.repo_root
+  layer_arn           = aws_lambda_layer_version.shared.arn
+  log_retention_days  = var.log_retention_days
+  table_prefix        = module.data.table_prefix
+  table_arns          = values(module.data.table_arns)
+  rules_path          = module.data.rules_path
+  runtime_arn         = module.agent.runtime_arn
+  topic_arn           = module.notify.topic_arn
+  max_concurrency     = var.invoker_max_concurrency
+  enable_stop_session = var.enable_stop_session
+}
+
+module "api" {
+  source             = "./modules/api"
+  name               = local.name
+  repo_root          = local.repo_root
+  layer_arn          = aws_lambda_layer_version.shared.arn
+  log_retention_days = var.log_retention_days
+  table_prefix       = module.data.table_prefix
+  table_arns         = values(module.data.table_arns)
+  rules_path         = module.data.rules_path
+  work_queue_url     = module.pipeline.work_queue_url
+  work_queue_arn     = module.pipeline.work_queue_arn
+  memory_arn         = module.agent.memory_arn
+  memory_id          = module.agent.memory_id
+  topic_arn          = module.notify.topic_arn
+  issuer             = module.auth.issuer
+  web_client_id      = module.auth.web_client_id
+}
+
+module "web" {
+  source = "./modules/web"
+  name   = local.name
+
+  app_config = {
+    apiUrl          = module.api.url
+    region          = var.region
+    userPoolId      = module.auth.user_pool_id
+    webClientId     = module.auth.web_client_id
+    cognitoEndpoint = var.target == "aws" ? "https://cognito-idp.${var.region}.amazonaws.com/" : "http://localhost.localstack.cloud:4566/"
+    demoMode        = var.demo_mode
+  }
+}
