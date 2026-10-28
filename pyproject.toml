@@ -1,0 +1,42 @@
+[project]
+name = "stacklift-support"
+version = "0.1.0"
+description = "StackLift marketplace support agent on Amazon Bedrock AgentCore"
+requires-python = ">=3.13,<3.14"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "stacklift",
+    "support-agent",
+    "pytest>=9.2",
+    "ruff>=0.17",
+    "pyyaml>=6.0",
+    "faker>=40.0",
+    "httpx>=0.28",
+]
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = ["shared", "agent"]
+
+[tool.uv.sources]
+stacklift = { workspace = true }
+support-agent = { workspace = true }
+
+[tool.pytest.ini_options]
+testpaths = ["tests/unit"]
+pythonpath = ["lambdas", "scripts"]
+addopts = "-q"
+markers = [
+    "golden: runs against a deployed stack",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
