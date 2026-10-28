@@ -142,7 +142,8 @@ Business rules (refund limit, return window, guarantee limits, repeat-contact th
 All services are pay per use, and nothing runs on a schedule except a ticket closer every 15 minutes. Rough numbers in `us-west-2`:
 
 - **Per ticket on AWS:** about half a cent. Most of it is the Cognito machine-to-machine token for the Gateway ($0.00225 per token, one per runtime session) and AgentCore Runtime time. Lambda, DynamoDB, SQS, SNS and API Gateway together cost a fraction of a cent.
-- **Per ticket for the model:** about $0.01 to $0.03 with Gemini Flash on OpenRouter, depending on how many tools the agent calls.
+- **Per ticket for the model:** about $0.01 with Gemini Flash on OpenRouter. In the golden suite the median ticket used about 7,500 input and 250 output tokens ($0.007); tickets with several turns used up to $0.02.
+- **One full golden run** (19 tickets, about 9 minutes): about $0.17 in model tokens and a few cents on AWS.
 - **While deployed and idle:** about $0.05 per day (two secrets, the image in ECR and logs).
 
 ## Clean up
