@@ -106,7 +106,7 @@ resource "aws_bedrockagentcore_agent_runtime" "support" {
 
   agent_runtime_artifact {
     container_configuration {
-      container_uri = docker_registry_image.agent.name
+      container_uri = terraform_data.agent_image.output
     }
   }
 
@@ -127,7 +127,7 @@ resource "aws_bedrockagentcore_agent_runtime" "support" {
 
   # Some emulators cannot update a runtime in place, so a new image replaces it on every target.
   lifecycle {
-    replace_triggered_by = [docker_registry_image.agent.sha256_digest]
+    replace_triggered_by = [terraform_data.agent_image]
   }
 }
 

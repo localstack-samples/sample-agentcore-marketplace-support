@@ -20,7 +20,7 @@ resource "aws_bedrockagentcore_agent_runtime" "specialist" {
 
   agent_runtime_artifact {
     container_configuration {
-      container_uri = docker_registry_image.agent.name
+      container_uri = terraform_data.agent_image.output
     }
   }
 
@@ -40,7 +40,7 @@ resource "aws_bedrockagentcore_agent_runtime" "specialist" {
   depends_on = [aws_iam_role_policy.runtime]
 
   lifecycle {
-    replace_triggered_by = [docker_registry_image.agent.sha256_digest]
+    replace_triggered_by = [terraform_data.agent_image]
   }
 }
 

@@ -1,8 +1,7 @@
 locals {
-  name             = var.project
-  agentcore_name   = replace(var.project, "-", "_")
-  repo_root        = abspath("${path.module}/..")
-  registry_address = trimprefix(trimprefix(data.aws_ecr_authorization_token.registry.proxy_endpoint, "https://"), "http://")
+  name           = var.project
+  agentcore_name = replace(var.project, "-", "_")
+  repo_root      = abspath("${path.module}/..")
 }
 
 data "archive_file" "shared_layer" {
