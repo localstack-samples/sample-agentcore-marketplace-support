@@ -31,7 +31,7 @@ class FakeAgent:
 
 
 def gateway_tool(name: str):
-    return SimpleNamespace(name=name, description="d", inputSchema=SCHEMA)
+    return SimpleNamespace(name=name, description="d", input_schema=SCHEMA)
 
 
 def call(tool, tool_input: dict, agent=None) -> dict:

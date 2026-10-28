@@ -8,7 +8,7 @@ from dataclasses import dataclass
 
 import httpx
 import httpx2
-from mcp import ClientSession
+from mcp import ClientSession, types
 from mcp.client.streamable_http import streamable_http_client
 
 TOKEN_REFRESH_MARGIN_SECONDS = 60
@@ -55,18 +55,15 @@ class GatewaySession:
     def __init__(self, session: ClientSession):
         self._session = session
 
-    async def list_tools(self) -> list:
-        tools, cursor = [], None
+    async def list_tools(self) -> list[types.Tool]:
+        tools: list[types.Tool] = []
+        params = None
         while True:
-            page = (
-                await self._session.list_tools(cursor=cursor)
-                if cursor
-                else await self._session.list_tools()
-            )
+            page = await self._session.list_tools(params=params)
             tools.extend(page.tools)
-            cursor = page.nextCursor
-            if not cursor:
+            if not page.next_cursor:
                 return tools
+            params = types.PaginatedRequestParams(cursor=page.next_cursor)
 
     async def call(self, name: str, arguments: dict) -> str:
         result = await self._session.call_tool(name, arguments)

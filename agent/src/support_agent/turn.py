@@ -35,7 +35,8 @@ async def run_turn(request: TurnRequest, deps: TurnDependencies) -> AsyncIterato
             yield event
     except Exception as error:
         logger.exception("turn failed for ticket %s", request.ticket.ticket_id)
-        yield trace_event("error", stage="agent", message=f"{type(error).__name__}: {error}"[:500])
+        cause = _root_cause(error)
+        yield trace_event("error", stage="agent", message=f"{type(cause).__name__}: {cause}"[:500])
 
 
 async def _turn_events(request: TurnRequest, deps: TurnDependencies) -> AsyncIterator[dict]:
@@ -125,3 +126,10 @@ def _customer_facts(request: TurnRequest, deps: TurnDependencies) -> list[str]:
     except Exception:
         logger.exception("long-term memory lookup failed")
         return []
+
+
+def _root_cause(error: BaseException) -> BaseException:
+    """Task groups wrap the real failure in exception groups; report the first leaf."""
+    while isinstance(error, BaseExceptionGroup) and error.exceptions:
+        error = error.exceptions[0]
+    return error

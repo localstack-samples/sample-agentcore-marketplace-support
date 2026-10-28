@@ -58,7 +58,7 @@ class BoundToolset:
         spec = {
             "name": name,
             "description": gateway_tool.description or name,
-            "inputSchema": {"json": unbound_schema(gateway_tool.inputSchema)},
+            "inputSchema": {"json": unbound_schema(gateway_tool.input_schema)},
         }
 
         async def call(tool_use: dict, **state: Any) -> dict:
