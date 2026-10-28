@@ -83,6 +83,14 @@ function TraceItem({ event, turnStartedAt }: { event: TicketEvent; turnStartedAt
       return <Line kind={event.actor === "customer" ? "customer" : event.actor} title={truncate(String(p.text), 140)} detail={p.text} />;
     case "error":
       return <Line kind="error" title={String(p.message ?? "error")} className="tl-error" />;
+    case "notification.sent":
+      return <Line kind="notify" title={`Notified the ${p.audience === "team" ? "support team" : "customer"}`} />;
+    case "session.stopped":
+      return <Line kind="session" title="Agent session stopped" />;
+    case "approval.decided":
+      return <Line kind="approval" title={`${event.actor.replace("human:", "")}: ${p.decision}`} detail={p.note} />;
+    case "work.skipped":
+      return <Line kind="skipped" title={`${p.kind} skipped while ${p.status}`} />;
     default:
       return <Line kind={event.type} title={truncate(JSON.stringify(p), 140)} />;
   }
