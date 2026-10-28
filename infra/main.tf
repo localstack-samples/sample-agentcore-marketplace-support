@@ -3,6 +3,8 @@ locals {
   agentcore_name = replace(var.project, "-", "_")
   repo_root      = abspath("${path.module}/..")
   localstack     = regex("^(?P<scheme>https?)://[^:/]+(?::(?P<port>[0-9]+))?", var.localstack_endpoint)
+  # LocalStack serves the OAuth endpoints by path, not on the user pool domain.
+  token_url = var.target == "aws" ? module.auth.token_url : "${trimsuffix(var.localstack_endpoint, "/")}/_aws/cognito-idp/oauth2/token"
   site_url = var.target == "aws" ? module.web.url : format(
     "%s://%s:%s", local.localstack.scheme, module.web.domain_name, coalesce(local.localstack.port, "4566")
   )
@@ -67,7 +69,7 @@ module "agent" {
   gateway = {
     url               = module.tools.gateway_url
     discovery_url     = module.auth.discovery_url
-    token_url         = module.auth.token_url
+    token_url         = local.token_url
     client_id         = module.auth.m2m_client_id
     client_secret_arn = module.secrets.gateway_client_secret_arn
     scope             = module.auth.tools_scope

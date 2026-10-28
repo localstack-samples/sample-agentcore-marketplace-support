@@ -27,7 +27,7 @@ output "openrouter_secret_arn" {
 }
 
 output "cognito_token_url" {
-  value = module.auth.token_url
+  value = local.token_url
 }
 
 output "gateway_client_id" {
