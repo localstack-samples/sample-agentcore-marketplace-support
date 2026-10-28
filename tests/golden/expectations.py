@@ -14,6 +14,7 @@ MONEY_TYPES = (
     "RETURN_RMA",
     "ADDRESS_CHANGE",
 )
+AGENT_FAILURE = "agent_failure"
 
 
 @dataclass(frozen=True)
@@ -47,7 +48,10 @@ class Observed:
 
 
 def failures(expect: dict[str, Any], seen: Observed) -> list[str]:
+    """An escalation because the agent failed never counts, even when the outcome matches."""
     problems: list[str] = []
+    if seen.ticket.get("category") == AGENT_FAILURE:
+        problems.append("agent: no turn finished, so the invoker escalated the ticket")
     for name, wanted in expect.items():
         problem = CHECKS[name](wanted, seen)
         if problem:
