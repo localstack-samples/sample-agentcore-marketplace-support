@@ -107,6 +107,7 @@ module "invoker" {
     TABLE_PREFIX            = var.table_prefix
     AGENT_RUNTIME_ARN       = var.runtime_arn
     NOTIFICATIONS_TOPIC_ARN = var.topic_arn
+    WORK_QUEUE_URL          = aws_sqs_queue.work.url
     MAX_RECEIVES            = tostring(local.max_receives)
     FEATURE_STOP_SESSION    = tostring(var.enable_stop_session)
   }
