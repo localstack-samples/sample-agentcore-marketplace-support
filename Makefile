@@ -4,7 +4,12 @@ SUITE ?= smoke
 export AWS_REGION ?= us-east-1
 export AWS_DEFAULT_REGION ?= $(AWS_REGION)
 
-.PHONY: usage check install unit lint
+TF_DIR := infra
+TF := $(if $(filter aws,$(TARGET)),terraform,tflocal)
+TF_VARS := -var target=$(TARGET) $(if $(MODEL_ID),-var model_id=$(MODEL_ID))
+LAYER_DIR := build/layer/python
+
+.PHONY: usage check install unit lint build deploy destroy outputs
 
 usage:  ## Show the available targets
 	@grep -hE '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  %-14s %s\n", $$1, $$2}'
@@ -24,3 +29,21 @@ unit:  ## Run the unit tests
 lint:  ## Lint the Python code
 	uv run ruff check .
 	uv run ruff format --check .
+
+build:  ## Build the shared Lambda layer
+	rm -rf build/layer && mkdir -p $(LAYER_DIR)
+	uv export --frozen --package stacklift --no-dev --no-hashes --no-emit-project --quiet -o build/layer-requirements.txt
+	uv pip install --quiet --target $(LAYER_DIR) --python-version 3.13 \
+		--python-platform aarch64-manylinux_2_28 -r build/layer-requirements.txt ./shared
+
+deploy: build tf-init  ## Deploy the stack (TARGET=aws or TARGET=localstack)
+	cd $(TF_DIR) && $(TF) apply -input=false -auto-approve $(TF_VARS)
+
+destroy: tf-init  ## Remove the stack
+	cd $(TF_DIR) && $(TF) destroy -input=false -auto-approve $(TF_VARS)
+
+outputs: tf-init  ## Print the stack outputs as JSON
+	@cd $(TF_DIR) && $(TF) output -json
+
+tf-init:
+	@cd $(TF_DIR) && $(TF) init -input=false >/dev/null && $(TF) workspace select -or-create $(TARGET) >/dev/null
