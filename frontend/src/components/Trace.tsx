@@ -85,6 +85,8 @@ function TraceItem({ event, turnStartedAt }: { event: TicketEvent; turnStartedAt
       return <Line kind="error" title={String(p.message ?? "error")} className="tl-error" />;
     case "notification.sent":
       return <Line kind="notify" title={`Notified the ${p.audience === "team" ? "support team" : "customer"}`} />;
+    case "finish.reminder":
+      return <Line kind="reminder" title="Reminded the model to call finish_turn" />;
     case "session.stopped":
       return <Line kind="session" title="Agent session stopped" />;
     case "approval.decided":

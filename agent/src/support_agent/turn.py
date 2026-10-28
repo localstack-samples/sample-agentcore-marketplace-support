@@ -22,6 +22,12 @@ from support_agent.trace import TraceRecorder, trace_event
 
 logger = logging.getLogger(__name__)
 
+# Sent once when the model answers in plain text instead of ending its turn.
+FINISH_REMINDER = (
+    "[System] You stopped without calling finish_turn. Call finish_turn now with the outcome "
+    "and the message for the customer."
+)
+
 
 @dataclass(frozen=True)
 class RemoteTool:
@@ -82,6 +88,10 @@ class Turn:
             agent.messages.extend(as_messages(turns + [{"role": role, "text": text}]))
             async for event in self._stream(agent):
                 yield event
+            if not self._finisher.finished:
+                yield trace_event("finish.reminder")
+                async for event in self._stream(agent, FINISH_REMINDER):
+                    yield event
         async for event in self._finish():
             yield event
 
@@ -114,9 +124,11 @@ class Turn:
             client, self._session, self._recorder, self._deps.settings.max_tool_calls
         )
 
-    async def _stream(self, agent: Agent) -> AsyncIterator[dict[str, Any]]:
+    async def _stream(
+        self, agent: Agent, prompt: str | None = None
+    ) -> AsyncIterator[dict[str, Any]]:
         text: list[str] = []
-        async for item in agent.stream_async():
+        async for item in agent.stream_async(prompt):
             if "data" in item:
                 text.append(item["data"])
             elif "message" in item and text:
