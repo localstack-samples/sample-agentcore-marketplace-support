@@ -14,7 +14,7 @@ TF := $(if $(filter aws,$(TARGET)),terraform,tflocal)
 TF_VARS := -var target=$(TARGET) -var region=$(AWS_REGION) $(if $(MODEL_ID),-var model_id=$(MODEL_ID))
 LAYER_DIR := build/layer/python
 
-.PHONY: usage check install unit lint agent-requirements build deploy seed test web web-dev destroy outputs
+.PHONY: usage check install unit lint agent-requirements build deploy seed test burst demo-reset web web-dev destroy outputs
 
 usage:  ## Show the available targets
 	@grep -hE '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  %-14s %s\n", $$1, $$2}'
@@ -53,6 +53,11 @@ seed: tf-init  ## Load demo data, persona logins and the OpenRouter key
 
 test: seed  ## Run golden tickets (SUITE=smoke|full, or TICKET=GT-01,GT-08)
 	TARGET=$(TARGET) SUITE=$(SUITE) TICKET=$(TICKET) uv run pytest tests/golden -p no:cacheprovider -v
+
+burst: tf-init  ## Open N demo tickets at once (N=30 at most)
+	uv run python scripts/burst.py --target $(TARGET) -n $(or $(N),30)
+
+demo-reset: seed  ## Clear tickets and put demo data back to the start
 
 web: tf-init  ## Build the web app and publish it to the site bucket
 	cd frontend && (test -d node_modules || npm ci --no-audit --no-fund) && npm run build
