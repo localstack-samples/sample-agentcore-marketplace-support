@@ -6,7 +6,7 @@ locals {
   account   = data.aws_caller_identity.current.account_id
   region    = data.aws_region.current.region
   arn_scope = "${local.region}:${local.account}"
-  environment = {
+  base_environment = {
     MODEL_ID               = var.model_id
     OPENAI_BASE_URL        = var.openai_base_url
     OPENROUTER_SECRET_ARN  = var.openrouter_secret_arn
@@ -19,7 +19,6 @@ locals {
     MEMORY_LOAD_LAST_K     = "30"
     MAX_TOOL_CALLS         = "12"
     FEATURE_LTM            = tostring(var.enable_long_term_memory)
-    AGENT_ROLE             = "triage"
   }
 }
 
@@ -97,10 +96,13 @@ resource "aws_iam_role_policy" "runtime" {
 }
 
 resource "aws_bedrockagentcore_agent_runtime" "support" {
-  agent_runtime_name    = "${var.agentcore_name}_agent"
-  description           = "StackLift support agent"
-  role_arn              = aws_iam_role.runtime.arn
-  environment_variables = local.environment
+  agent_runtime_name = "${var.agentcore_name}_agent"
+  description        = "StackLift support agent"
+  role_arn           = aws_iam_role.runtime.arn
+  environment_variables = merge(local.base_environment, {
+    AGENT_ROLE     = "triage"
+    SPECIALIST_URL = local.specialist_url
+  })
 
   agent_runtime_artifact {
     container_configuration {

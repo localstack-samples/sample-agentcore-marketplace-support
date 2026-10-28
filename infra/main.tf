@@ -59,9 +59,11 @@ module "agent" {
   max_lifetime            = var.runtime_max_lifetime
   openrouter_secret_arn   = module.secrets.openrouter_secret_arn
   enable_long_term_memory = var.enable_long_term_memory
+  enable_specialist_agent = var.enable_specialist_agent
 
   gateway = {
     url               = module.tools.gateway_url
+    discovery_url     = module.auth.discovery_url
     token_url         = module.auth.token_url
     client_id         = module.auth.m2m_client_id
     client_secret_arn = module.secrets.gateway_client_secret_arn

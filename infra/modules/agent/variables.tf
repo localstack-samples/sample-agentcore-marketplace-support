@@ -35,6 +35,7 @@ variable "gateway" {
   description = "Gateway URL and the Cognito client the agent uses to call it."
   type = object({
     url               = string
+    discovery_url     = string
     token_url         = string
     client_id         = string
     client_secret_arn = string
@@ -43,5 +44,9 @@ variable "gateway" {
 }
 
 variable "enable_long_term_memory" {
+  type = bool
+}
+
+variable "enable_specialist_agent" {
   type = bool
 }

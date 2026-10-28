@@ -77,3 +77,11 @@ output "notifications_topic_arn" {
 output "content_bucket" {
   value = module.data.content_bucket
 }
+
+output "features" {
+  value = {
+    long_term_memory = var.enable_long_term_memory
+    specialist_agent = var.enable_specialist_agent
+    stop_session     = var.enable_stop_session
+  }
+}
