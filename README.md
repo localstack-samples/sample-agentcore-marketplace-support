@@ -90,21 +90,17 @@ To run the web app on your machine against the deployed API, with a persona swit
 
 ## Run on LocalStack
 
-[LocalStack](https://localstack.cloud) emulates AgentCore Runtime, Gateway and Memory on your machine, so the stack runs without an AWS account. AgentCore support in LocalStack is new. It needs the `localstack/localstack-pro:dev` image and the `ENABLE_BEDROCK_AGENTCORE=1` flag, and some parts are still missing. [PARITY.md](PARITY.md) lists each difference from AWS and the tests it affects.
+[LocalStack](https://localstack.cloud) emulates AgentCore Runtime, Gateway and Memory on your machine, so the stack runs without an AWS account. AgentCore support in LocalStack is new. Use the `localstack/localstack-pro:dev` image until it is in a release. Some parts are still missing: [PARITY.md](PARITY.md) lists each difference from AWS and the tests it affects.
 
 You need a LocalStack auth token, [lstk](https://github.com/localstack/lstk) and the tools from the prerequisites above, but no AWS credentials. `make` runs Terraform through `lstk terraform`, which points every AWS endpoint at LocalStack.
 
-Add an AgentCore profile to the lstk config file (`lstk config path` prints where it is):
+Set the image tag in the lstk config file (`lstk config path` prints where it is):
 
 ```toml
 [[containers]]
 type = "aws"
 tag  = "dev"
 port = "4566"
-env  = ["agentcore"]
-
-[env.agentcore]
-ENABLE_BEDROCK_AGENTCORE = "1"
 ```
 
 Then start LocalStack and deploy:
