@@ -2,6 +2,7 @@ import { useState, type FormEvent } from "react";
 import { signIn, type Session } from "../auth";
 import { useDemoLogins } from "../components/PersonaSwitcher";
 import { config } from "../config";
+import Logo from "../components/Logo";
 
 export default function LoginPage({ onSignedIn }: { onSignedIn: (session: Session) => void }) {
   const [username, setUsername] = useState("");
@@ -18,10 +19,10 @@ export default function LoginPage({ onSignedIn }: { onSignedIn: (session: Sessio
   };
   return (
     <div className="login stack">
-      <div className="row">
-        <img src="/favicon.svg" alt="" width={36} />
-        <h1 style={{ margin: 0 }}>StackLift Help Center</h1>
+      <div className="brand">
+        <Logo />
       </div>
+      <h1>StackLift Help Center</h1>
       <form className="card stack" onSubmit={submit}>
         <label className="field">
           Email

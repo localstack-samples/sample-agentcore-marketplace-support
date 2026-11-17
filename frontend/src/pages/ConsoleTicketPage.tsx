@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
+import BackLink from "../components/BackLink";
 import { consoleApi } from "../api";
 import ApprovalCard from "../components/ApprovalCard";
 import BriefCard from "../components/BriefCard";
@@ -33,10 +34,8 @@ export default function ConsoleTicketPage() {
   return (
     <div className="stack">
       <div>
-        <Link to="/console" className="muted">
-          ← Queue
-        </Link>
-        <h1 style={{ margin: "4px 0" }}>
+        <BackLink to="/console">Queue</BackLink>
+        <h1 style={{ margin: "0 0 16px" }}>
           {ticket.subject} <span className="muted mono">{ticket.display_id}</span>
         </h1>
         <div className="row">
@@ -46,7 +45,7 @@ export default function ConsoleTicketPage() {
           </span>
           {ticket.order_id && <span className="mono">{ticket.order_id}</span>}
           {ticket.assignee && <span className="muted">Assigned to {ticket.assignee}</span>}
-          <Link to={`/trace/${ticket.ticket_id}`} className="muted">
+          <Link to={`/trace/${ticket.ticket_id}`} className="link">
             Open big-screen trace
           </Link>
         </div>

@@ -2,6 +2,7 @@ import { NavLink, useNavigate } from "react-router-dom";
 import { signOut, type Session } from "../auth";
 import { config } from "../config";
 import PersonaSwitcher from "./PersonaSwitcher";
+import Logo from "./Logo";
 
 interface Props {
   session: Session;
@@ -16,10 +17,12 @@ export default function TopBar({ session, isStaff, onSessionChange }: Props) {
     : [["/orders", "My orders"], ["/tickets", "My tickets"]];
   return (
     <header className="topbar">
-      <NavLink to="/" className="brand">
-        <img src="/favicon.svg" alt="" className="brand-mark" />
-        StackLift <span className="muted">{isStaff ? "Support" : "Help"}</span>
-      </NavLink>
+      <div className="brand-group">
+        <NavLink to="/" className="brand">
+          <Logo />
+        </NavLink>
+        <span className="brand-area">{isStaff ? "Support" : "Help"}</span>
+      </div>
       <nav>
         {links.map(([to, label]) => (
           <NavLink key={to} to={to}>
