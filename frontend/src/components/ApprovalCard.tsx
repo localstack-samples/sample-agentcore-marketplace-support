@@ -15,7 +15,7 @@ export default function ApprovalCard({ approval, onDecided }: { approval: Approv
   };
   const pending = approval.status === "PENDING";
   return (
-    <div className="card stack" style={{ borderColor: pending ? "var(--signal)" : undefined }}>
+    <div className={`card stack ${pending ? "card-warning" : ""}`}>
       <div className="row">
         <h2 style={{ margin: 0 }}>Approval needed</h2>
         <span className={`chip ${pending ? "chip-warn" : "chip-ok"}`}>{approval.status}</span>

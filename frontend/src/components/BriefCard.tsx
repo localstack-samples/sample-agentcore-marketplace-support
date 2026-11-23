@@ -16,7 +16,7 @@ export default function BriefCard({ brief }: { brief: Brief }) {
       {brief.suggested_reply && (
         <div>
           <div className="muted">Suggested reply</div>
-          <em>{brief.suggested_reply}</em>
+          <em className="brief-reply">{brief.suggested_reply}</em>
         </div>
       )}
     </div>
@@ -27,7 +27,7 @@ function List({ title, items }: { title: string; items: string[] }) {
   return (
     <div>
       <div className="muted">{title}</div>
-      <ul style={{ margin: "4px 0 0", paddingLeft: 18 }}>
+      <ul className="brief-list">
         {items.map((item) => (
           <li key={item}>{item}</li>
         ))}

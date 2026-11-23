@@ -6,11 +6,15 @@ import type { Metrics } from "../types";
 const INPUT_PRICE_PER_MILLION = 0.825;
 const OUTPUT_PRICE_PER_MILLION = 4.125;
 const OUTCOMES = [
-  ["outcome_resolved", "Resolved by AI", "var(--ok)"],
-  ["outcome_awaiting_customer", "Asked the customer", "var(--info)"],
-  ["outcome_pending_approval", "Sent for approval", "var(--warn)"],
-  ["outcome_escalated", "Escalated", "var(--danger)"],
+  ["outcome_resolved", "Resolved by AI", "var(--status-success)"],
+  ["outcome_awaiting_customer", "Asked the customer", "var(--status-info)"],
+  ["outcome_pending_approval", "Sent for approval", "var(--status-warning)"],
+  ["outcome_escalated", "Escalated", "var(--status-danger)"],
 ] as const;
+// Plot geometry in viewBox units (0–40): four gridlines above a baseline, as in the Figma chart.
+const PLOT_TOP = 1.8;
+const BASELINE = 38.2;
+const GRIDLINES = [PLOT_TOP, 10.9, 20, 29.1];
 
 export default function OpsPage() {
   const { data: metrics, error } = usePolling(() => consoleApi.metrics(7), 5_000, []);
@@ -20,7 +24,7 @@ export default function OpsPage() {
     <div className="stack">
       <h1>Ops dashboard</h1>
       <div className="kpis">{tiles(today, metrics).map(([label, value]) => <Tile key={label} label={label} value={value} />)}</div>
-      <div className="card">
+      <div className="card chart-card">
         <h2>Outcomes per day</h2>
         <OutcomeChart metrics={metrics} />
       </div>
@@ -63,25 +67,29 @@ function OutcomeChart({ metrics }: { metrics: Metrics }) {
   const barWidth = 100 / days.length;
   return (
     <div>
-      <svg viewBox="0 0 100 40" preserveAspectRatio="none" style={{ width: "100%", height: 180 }} role="img" aria-label="Outcomes per day">
+      <svg viewBox="0 0 100 40" preserveAspectRatio="none" className="chart-plot" role="img" aria-label="Outcomes per day">
+        {GRIDLINES.map((y) => (
+          <line key={y} x1={0} x2={100} y1={y} y2={y} className="chart-gridline" vectorEffect="non-scaling-stroke" />
+        ))}
         {days.map((day, column) => {
-          let y = 40;
+          let y = BASELINE;
           return OUTCOMES.map(([name, , color]) => {
-            const height = (Number(metrics.days[day][name] ?? 0) / max) * 38;
+            const height = (Number(metrics.days[day][name] ?? 0) / max) * (BASELINE - PLOT_TOP);
             y -= height;
             return <rect key={`${day}-${name}`} x={column * barWidth + barWidth * 0.2} width={barWidth * 0.6} y={y} height={height} fill={color} />;
           });
         })}
+        <line x1={0} x2={100} y1={BASELINE} y2={BASELINE} className="chart-baseline" vectorEffect="non-scaling-stroke" />
       </svg>
-      <div className="row muted" style={{ justifyContent: "space-between", fontSize: 12 }}>
+      <div className="chart-axis">
         {days.map((day) => (
           <span key={day}>{day.slice(5)}</span>
         ))}
       </div>
-      <div className="row" style={{ fontSize: 12.5, marginTop: 8 }}>
+      <div className="chart-legend">
         {OUTCOMES.map(([name, label, color]) => (
-          <span key={name} className="row" style={{ gap: 4 }}>
-            <span style={{ width: 10, height: 10, background: color, display: "inline-block", borderRadius: 2 }} />
+          <span key={name}>
+            <span className="legend-swatch" style={{ background: color }} />
             {label}
           </span>
         ))}

@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from "react";
-import { Link, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
+import BackLink from "../components/BackLink";
 import { portal } from "../api";
 import StatusChip from "../components/StatusChip";
 import Thread from "../components/Thread";
@@ -31,18 +32,16 @@ export default function ThreadPage() {
   const canRate = ["RESOLVED", "CLOSED"].includes(ticket.status) && !ticket.csat;
   const withStaff = ["ESCALATED", "HUMAN_HANDLING"].includes(ticket.status);
   return (
-    <div className="stack" style={{ maxWidth: 820 }}>
+    <div className="stack" style={{ maxWidth: 960 }}>
       <div className="row" style={{ justifyContent: "space-between" }}>
         <div>
-          <Link to="/tickets" className="muted">
-            ← My tickets
-          </Link>
-          <h1 style={{ margin: "4px 0" }}>
+          <BackLink to="/tickets">My tickets</BackLink>
+          <h1 style={{ margin: "0 0 8px" }}>
             {ticket.subject} <span className="muted mono">{ticket.display_id}</span>
           </h1>
           <StatusChip status={ticket.status} />
         </div>
-        <button className="btn" disabled={withStaff} onClick={() => act(() => portal.askForHuman(id))}>
+        <button className="btn btn-md" disabled={withStaff} onClick={() => act(() => portal.askForHuman(id))}>
           Talk to a human
         </button>
       </div>
