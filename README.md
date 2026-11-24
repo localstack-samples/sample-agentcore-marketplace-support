@@ -115,7 +115,7 @@ make seed TARGET=localstack
 make web TARGET=localstack
 ```
 
-`make seed` prints the web app URL (`http://<id>.cloudfront.localhost.localstack.cloud:4566`) and the persona passwords. When LocalStack listens on another port, add the endpoint to every command, for example `make deploy TARGET=localstack LOCALSTACK_ENDPOINT=http://localhost.localstack.cloud:4599`.
+`make seed` prints the web app URL (`http://<id>.cloudfront.localhost.localstack.cloud:4566`) and the persona passwords. On LocalStack the web app starts in demo mode: the sign-in page lists the personas, and the top bar can switch between them. To turn it off, deploy with `TF_VAR_demo_mode=false make deploy TARGET=localstack`, then run `make web TARGET=localstack`. When LocalStack listens on another port, add the endpoint to every command, for example `make deploy TARGET=localstack LOCALSTACK_ENDPOINT=http://localhost.localstack.cloud:4599`.
 
 The agent still calls OpenRouter, so a LocalStack run uses model tokens like an AWS run. `make destroy TARGET=localstack` removes the stack.
 
@@ -190,7 +190,7 @@ The golden suite has extra checks for these features that run when the flag is o
 | `runtime_idle_timeout` / `runtime_max_lifetime` | 300 / 900 | Runtime session limits in seconds |
 | `invoker_max_concurrency` | 3 | Tickets the agent works at the same time |
 | `notification_email` | empty | Optional address for team notifications (SNS email, confirm the subscription once) |
-| `demo_mode` | `false` | Persona switcher in the deployed web app. Keep it off on AWS: it publishes the demo password. |
+| `demo_mode` | on for LocalStack, off for AWS | Persona buttons on the sign-in page and a persona switcher in the top bar. Keep it off on AWS: it publishes the demo password. Set `TF_VAR_demo_mode=false` (or `true`) before `make deploy` to change it. |
 
 Business rules (refund limit, return window, guarantee limits, repeat-contact threshold, reopen and auto-close windows) are SSM parameters under `/stacklift/support/`.
 
