@@ -4,9 +4,12 @@
 locals {
   specialist_count  = var.enable_specialist_agent ? 1 : 0
   specialist_target = "returns-specialist"
-  specialist_url = var.enable_specialist_agent ? join("", [
-    "https://${aws_bedrockagentcore_gateway.specialists[0].gateway_id}.gateway.bedrock-agentcore.",
-    "${local.region}.amazonaws.com/${local.specialist_target}/invocations",
+  # Runtime targets answer on <gateway URL>/<target>/invocations. Use the URL the gateway
+  # reports (an MCP gateway's URL ends in /mcp), so the domain is right on AWS and LocalStack.
+  specialist_url = var.enable_specialist_agent ? join("/", [
+    trimsuffix(trimsuffix(aws_bedrockagentcore_gateway.specialists[0].gateway_url, "/"), "/mcp"),
+    local.specialist_target,
+    "invocations",
   ]) : ""
 }
 
