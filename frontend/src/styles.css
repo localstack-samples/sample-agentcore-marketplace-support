@@ -467,7 +467,10 @@ table.list tr.clickable:hover td { background: var(--surface-raised); cursor: po
 
 /* Phones */
 @media (max-width: 720px) {
-  .topbar { padding: var(--spacing-3) var(--padding-sm) 0; }
+  /* The logomark keeps its size; the user controls get the rest of the first row. */
+  .topbar { grid-template-columns: auto minmax(0, 1fr); padding: var(--spacing-3) var(--padding-sm) 0; }
+  .who { min-width: 0; justify-content: flex-end; }
+  .who select { min-width: 0; text-overflow: ellipsis; }
   /* Logomark only in the compact bar, as the Logo component allows */
   .topbar .wordmark, .brand-area, .who:has(select) > span { display: none; }
   main { padding: var(--spacing-6) var(--padding-sm) var(--spacing-12); }
