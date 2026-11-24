@@ -451,11 +451,64 @@ table.list tr.clickable:hover td { background: var(--surface-raised); cursor: po
 .personas .btn { display: block; width: 100%; white-space: normal; padding-block: calc((40px - 2px - 1lh) / 2); }
 
 /* ---------- Narrower windows ---------- */
-@media (max-width: 1100px) { .grid-2 { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 1100px) {
+  .grid-2 { grid-template-columns: minmax(0, 1fr); }
+  main { padding: var(--spacing-8) var(--padding-lg) var(--spacing-16); }
+}
+
+/* Tabs move to a second header row. */
+@media (max-width: 960px) {
+  .topbar {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "brand who" "nav nav";
+    gap: 0 var(--gap-sm); height: auto; padding: var(--spacing-4) var(--padding-lg) 0;
+  }
+  .topbar nav { margin-inline: calc(-1 * var(--spacing-1)); }
+}
+
+/* Phones */
 @media (max-width: 720px) {
-  .topbar { padding: 0 var(--padding-sm); gap: var(--gap-sm); }
-  .brand .wordmark, .brand-area { display: none; }
+  .topbar { padding: var(--spacing-3) var(--padding-sm) 0; }
+  /* Logomark only in the compact bar, as the Logo component allows */
+  .topbar .wordmark, .brand-area, .who:has(select) > span { display: none; }
   main { padding: var(--spacing-6) var(--padding-sm) var(--spacing-12); }
+  .login { margin: var(--spacing-8) auto; padding: 0 var(--padding-sm); }
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .bubble { max-width: 90%; }
+  .tl-item summary { gap: var(--spacing-3); }
+  .tl-kind { width: 84px; }
   .tl-item pre { margin-left: 0; }
+
+  /* Table rows become stacked blocks. */
+  .card:has(> table.list) { padding: var(--spacing-2) var(--padding-sm); }
+  table.list thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  table.list, table.list tbody { display: block; }
+  table.list tr {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--spacing-3) var(--gap-sm);
+    padding: var(--padding-sm) 0; border-top: 1px solid var(--border-default);
+  }
+  table.list tbody tr:first-child { border-top: 0; }
+  table.list td { display: block; padding: 0; border: 0; }
+  table.list tr.clickable:hover { background: var(--surface-raised); }
+  table.list tr.clickable:hover td { background: none; }
+  table.list td:last-child:has(> .btn) { text-align: right; }
+  .orders-table tr { grid-template-areas: "id status" "items items" "seller seller" "total action"; }
+  .orders-table td:nth-child(1) { grid-area: id; }
+  .orders-table td:nth-child(2) { grid-area: items; }
+  .orders-table td:nth-child(3) { grid-area: seller; }
+  .orders-table td:nth-child(4) { grid-area: status; }
+  .orders-table td:nth-child(5) { grid-area: total; }
+  .orders-table td:nth-child(6) { grid-area: action; }
+  .queue-table tr { grid-template-columns: auto auto minmax(0, 1fr); grid-template-areas: "id id status" "subject subject subject" "category sentiment age"; }
+  .queue-table td:nth-child(1) { grid-area: id; }
+  .queue-table td:nth-child(2) { grid-area: subject; }
+  .queue-table td:nth-child(3) { grid-area: status; justify-self: end; }
+  .queue-table td:nth-child(4) { grid-area: category; }
+  .queue-table td:nth-child(5) { grid-area: sentiment; }
+  .queue-table td:nth-child(6) { grid-area: age; justify-self: end; }
+  .queue-table td:nth-child(n + 4) { font-size: 14px; line-height: 20px; letter-spacing: 0; color: var(--text-secondary); }
+  .tickets-table tr { grid-template-areas: "id status" "subject subject" "updated updated"; }
+  .tickets-table td:nth-child(1) { grid-area: id; }
+  .tickets-table td:nth-child(2) { grid-area: subject; }
+  .tickets-table td:nth-child(3) { grid-area: status; }
+  .tickets-table td:nth-child(4) { grid-area: updated; font-size: 14px; line-height: 20px; letter-spacing: 0; }
 }

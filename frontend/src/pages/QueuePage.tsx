@@ -27,7 +27,7 @@ export default function QueuePage() {
       </div>
       {error && <div className="error">{error}</div>}
       <div className="card">
-        <table className="list">
+        <table className="list queue-table">
           <thead>
             <tr>
               <th>Ticket</th>
