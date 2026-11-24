@@ -15,6 +15,12 @@ variable "localstack_endpoint" {
   default     = "http://localhost.localstack.cloud:4566"
 }
 
+variable "localstack_site_name" {
+  description = "Fixed CloudFront distribution ID on LocalStack, so the web app is at http://<name>.cloudfront.localhost.localstack.cloud. Set when the distribution is created."
+  type        = string
+  default     = "agentcore"
+}
+
 variable "region" {
   type    = string
   default = "us-east-1"

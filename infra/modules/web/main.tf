@@ -2,6 +2,12 @@ variable "name" {
   type = string
 }
 
+variable "distribution_id" {
+  description = "Fixed distribution ID, set with the LocalStack _custom_id_ tag. Null keeps the generated ID (AWS)."
+  type        = string
+  default     = null
+}
+
 variable "app_config" {
   description = "Settings the web app reads from config.json at start."
   type = object({
@@ -80,6 +86,9 @@ resource "aws_cloudfront_distribution" "site" {
   viewer_certificate {
     cloudfront_default_certificate = true
   }
+
+  # LocalStack reads this tag at create time and uses its value as the distribution ID and domain prefix.
+  tags = var.distribution_id == null ? {} : { _custom_id_ = var.distribution_id }
 }
 
 data "aws_iam_policy_document" "site" {

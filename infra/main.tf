@@ -118,8 +118,9 @@ module "api" {
 }
 
 module "web" {
-  source = "./modules/web"
-  name   = local.name
+  source          = "./modules/web"
+  name            = local.name
+  distribution_id = var.target == "localstack" ? var.localstack_site_name : null
 
   app_config = {
     apiUrl          = module.api.url
