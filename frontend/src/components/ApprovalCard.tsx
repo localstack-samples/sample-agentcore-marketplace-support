@@ -17,21 +17,23 @@ export default function ApprovalCard({ approval, onDecided }: { approval: Approv
   return (
     <div className={`card stack ${pending ? "card-warning" : ""}`}>
       <div className="row">
-        <h2 style={{ margin: 0 }}>Approval needed</h2>
+        <h2>Approval needed</h2>
         <span className={`chip ${pending ? "chip-warn" : "chip-ok"}`}>{approval.status}</span>
       </div>
       <div>
-        <strong>{approval.action === "REFUND" ? "Refund" : "Buyer guarantee claim"}</strong> of{" "}
-        <strong>${Number(approval.amount).toFixed(2)}</strong> on order {approval.order_id}
+        <strong>
+          {approval.action === "REFUND" ? "Refund" : "Buyer guarantee claim"} of ${Number(approval.amount).toFixed(2)}
+        </strong>{" "}
+        on order {approval.order_id}
       </div>
-      <div className="muted">Reason: {approval.reason}</div>
+      <div className="note">Reason: {approval.reason}</div>
       {pending ? (
         <>
-          <label className="field">
-            Note for the agent
+          <label className="field card-section">
+            <span>Note for the agent</span>
             <input value={note} onChange={(event) => setNote(event.target.value)} placeholder="Optional" />
           </label>
-          <div className="row">
+          <div className="row card-section">
             <button className="btn btn-primary" onClick={() => decide("APPROVE")}>
               Approve
             </button>
@@ -41,7 +43,7 @@ export default function ApprovalCard({ approval, onDecided }: { approval: Approv
           </div>
         </>
       ) : (
-        approval.decided_by && <div className="muted">Decided by {approval.decided_by}{approval.note ? `: ${approval.note}` : ""}</div>
+        approval.decided_by && <div className="note">Decided by {approval.decided_by}{approval.note ? `: ${approval.note}` : ""}</div>
       )}
       {error && <div className="error">{error}</div>}
     </div>

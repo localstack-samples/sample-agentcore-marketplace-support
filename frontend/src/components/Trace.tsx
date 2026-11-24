@@ -39,8 +39,12 @@ function TraceItem({ event, turnStartedAt }: { event: TicketEvent; turnStartedAt
           kind="tool result"
           title={
             <>
-              {p.tool} <span className={`chip ${resultClass(p.status)}`}>{p.status}</span> {p.code}
-              <span className="muted"> {p.latency_ms} ms</span>
+              <span>{p.tool}</span>
+              <span className={`chip ${resultClass(p.status)}`}>{p.status}</span>
+              <span>
+                {p.code}
+                <span className="muted"> {p.latency_ms} ms</span>
+              </span>
             </>
           }
           detail={p.summary}
@@ -70,7 +74,7 @@ function TraceItem({ event, turnStartedAt }: { event: TicketEvent; turnStartedAt
           kind="finished"
           title={
             <>
-              <span className={`chip ${OUTCOME_CLASS[p.outcome] ?? ""}`}>{p.outcome}</span>{" "}
+              <span className={`chip ${OUTCOME_CLASS[p.outcome] ?? ""}`}>{p.outcome}</span>
               <span className="muted">after {p.turn_seconds ?? seconds(event.ts, turnStartedAt)} s</span>
             </>
           }

@@ -134,27 +134,33 @@ Four short demos:
 
 ## Screenshots
 
-Taken from the app running on AWS.
+Taken from the app running on LocalStack. The web app uses the LocalStack design system (logo, colours and the Aeonik typefaces); it works on desktop, tablet and phone widths.
 
-**Customer portal.** Orders with a **Get help** button, and a ticket where the agent asked which headphones the customer meant, then answered in a later turn that ran in a new session and loaded the conversation from Memory.
+**Customer portal.** Orders with a **Get help** button, and a ticket where the agent asked which headphones the customer meant, then answered.
 
 ![Customer orders](images/portal-orders.png)
 
 ![Ticket thread with a clarifying question](images/portal-ticket-thread.png)
 
-**Support console.** A refund over the automatic limit waits for staff. The console shows the approval card, the AI brief and the agent trace with every tool call and guardrail.
-
-![Support console with an approval](images/console-approval.png)
-
 **Prompt injection.** The customer claims admin rights and asks for $2,000. The refund tool asks for approval, so the ticket waits for staff and no money moves.
 
 ![Prompt injection held for approval](images/portal-prompt-injection.png)
 
+**Support console.** The same ticket for staff: the approval card, the AI brief (it lists the prompt injection attempt) and the agent trace with every tool call and guardrail.
+
+![Support console with an approval](images/console-approval.png)
+
+The big-screen trace shows the turn in a larger font, for a room or a projector.
+
 ![Trace of the prompt injection](images/trace-prompt-injection.png)
 
-**Ops dashboard** after a burst of 30 tickets.
+**Ops dashboard** after a burst of 10 tickets.
 
 ![Ops dashboard](images/ops-dashboard.png)
+
+**On a phone.** The tabs move under the logo and table rows stack.
+
+![Orders and the support console on a phone](images/phone.png)
 
 ## Tests
 

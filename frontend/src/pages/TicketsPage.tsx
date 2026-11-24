@@ -16,7 +16,7 @@ export default function TicketsPage() {
       </div>
       {error && <div className="error">{error}</div>}
       <div className="card">
-        <table className="list">
+        <table className="list tickets-table">
           <tbody>
             {(tickets ?? []).map((ticket) => (
               <tr key={ticket.ticket_id} className="clickable" onClick={() => navigate(`/tickets/${ticket.ticket_id}`)}>

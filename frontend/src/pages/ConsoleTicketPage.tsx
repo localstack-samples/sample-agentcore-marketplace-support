@@ -33,9 +33,9 @@ export default function ConsoleTicketPage() {
   };
   return (
     <div className="stack">
-      <div>
+      <div className="page-header">
         <BackLink to="/console">Queue</BackLink>
-        <h1 style={{ margin: "0 0 16px" }}>
+        <h1>
           {ticket.subject} <span className="muted mono">{ticket.display_id}</span>
         </h1>
         <div className="row">
@@ -79,7 +79,7 @@ export default function ConsoleTicketPage() {
         <div className="stack">
           {approval && <ApprovalCard approval={approval} onDecided={() => act(async () => undefined)} />}
           {ticket.brief && <BriefCard brief={ticket.brief} />}
-          <div className="card">
+          <div className="card trace-card">
             <h2>Agent trace</h2>
             <Trace events={events} />
           </div>

@@ -27,7 +27,7 @@ export default function NewTicketPage() {
     <form className="card stack" onSubmit={submit} style={{ maxWidth: 640 }}>
       <h1>How can we help?</h1>
       <label className="field">
-        Order (optional)
+        <span>Order (optional)</span>
         <select value={orderId} onChange={(event) => setOrderId(event.target.value)}>
           <option value="">No specific order</option>
           {(orders ?? []).map((order) => (
@@ -38,11 +38,11 @@ export default function NewTicketPage() {
         </select>
       </label>
       <label className="field">
-        Subject
+        <span>Subject</span>
         <input value={subject} onChange={(event) => setSubject(event.target.value)} required />
       </label>
       <label className="field">
-        Message
+        <span>Message</span>
         <textarea value={message} onChange={(event) => setMessage(event.target.value)} required rows={5} />
       </label>
       <button className="btn btn-primary" type="submit" disabled={sending}>

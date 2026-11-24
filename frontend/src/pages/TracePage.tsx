@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useParams } from "react-router-dom";
 import { consoleApi } from "../api";
+import BackLink from "../components/BackLink";
 import Trace from "../components/Trace";
 import { useEventLog } from "../hooks";
 
@@ -15,12 +16,15 @@ export default function TracePage() {
   }, [events.length]);
   return (
     <div className="stack">
-      <div className="row" style={{ justifyContent: "space-between" }}>
-        <h1>Live agent trace</h1>
-        <label className="row">
-          <input type="checkbox" checked={bigScreen} onChange={(event) => setBigScreen(event.target.checked)} />
-          Big screen
-        </label>
+      <div className="page-header">
+        <BackLink to={`/console/tickets/${id}`}>Ticket</BackLink>
+        <div className="title-row">
+          <h1>Live agent trace</h1>
+          <label className="row">
+            <input type="checkbox" checked={bigScreen} onChange={(event) => setBigScreen(event.target.checked)} />
+            Big screen
+          </label>
+        </div>
       </div>
       <Trace events={events} bigScreen={bigScreen} />
       <div ref={end} />
