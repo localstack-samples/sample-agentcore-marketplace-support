@@ -32,30 +32,30 @@ export default function ThreadPage() {
   const canRate = ["RESOLVED", "CLOSED"].includes(ticket.status) && !ticket.csat;
   const withStaff = ["ESCALATED", "HUMAN_HANDLING"].includes(ticket.status);
   return (
-    <div className="stack" style={{ maxWidth: 960 }}>
-      <div className="row" style={{ justifyContent: "space-between" }}>
-        <div>
-          <BackLink to="/tickets">My tickets</BackLink>
-          <h1 style={{ margin: "0 0 8px" }}>
+    <div className="stack ticket-column">
+      <div className="page-header page-header-tight">
+        <BackLink to="/tickets">My tickets</BackLink>
+        <div className="title-row">
+          <h1>
             {ticket.subject} <span className="muted mono">{ticket.display_id}</span>
           </h1>
-          <StatusChip status={ticket.status} />
+          <button className="btn btn-md" disabled={withStaff} onClick={() => act(() => portal.askForHuman(id))}>
+            Talk to a human
+          </button>
         </div>
-        <button className="btn btn-md" disabled={withStaff} onClick={() => act(() => portal.askForHuman(id))}>
-          Talk to a human
-        </button>
+        <StatusChip status={ticket.status} />
       </div>
       <div className="card">
         <Thread events={events} typing={busy} viewer="customer" />
       </div>
       {canRate && (
-        <div className="card row">
-          Did we solve your problem?
+        <div className="card row feedback">
+          <span>Did we solve your problem?</span>
           <button className="btn" onClick={() => act(() => portal.rate(id, "up"))}>
-            👍 Yes
+            Yes
           </button>
           <button className="btn" onClick={() => act(() => portal.rate(id, "down"))}>
-            👎 No
+            No
           </button>
         </div>
       )}

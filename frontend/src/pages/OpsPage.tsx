@@ -11,10 +11,8 @@ const OUTCOMES = [
   ["outcome_pending_approval", "Sent for approval", "var(--status-warning)"],
   ["outcome_escalated", "Escalated", "var(--status-danger)"],
 ] as const;
-// Plot geometry in viewBox units (0–40): four gridlines above a baseline, as in the Figma chart.
-const PLOT_TOP = 1.8;
-const BASELINE = 38.2;
-const GRIDLINES = [PLOT_TOP, 10.9, 20, 29.1];
+// The tallest bar fills this share of the plot height, as in the Figma chart.
+const TALLEST_BAR_SHARE = 0.85;
 
 export default function OpsPage() {
   const { data: metrics, error } = usePolling(() => consoleApi.metrics(7), 5_000, []);
@@ -62,26 +60,24 @@ function Tile({ label, value }: { label: string; value: string }) {
 
 function OutcomeChart({ metrics }: { metrics: Metrics }) {
   const days = Object.keys(metrics.days).sort();
-  const totals = days.map((day) => OUTCOMES.reduce((sum, [name]) => sum + Number(metrics.days[day][name] ?? 0), 0));
-  const max = Math.max(1, ...totals);
-  const barWidth = 100 / days.length;
+  const count = (day: string, name: string) => Number(metrics.days[day][name] ?? 0);
+  const totals = days.map((day) => OUTCOMES.reduce((sum, [name]) => sum + count(day, name), 0));
+  const scale = Math.max(1, ...totals) / TALLEST_BAR_SHARE;
+  const columns = { gridTemplateColumns: `repeat(${days.length}, minmax(0, 1fr))` };
   return (
-    <div>
-      <svg viewBox="0 0 100 40" preserveAspectRatio="none" className="chart-plot" role="img" aria-label="Outcomes per day">
-        {GRIDLINES.map((y) => (
-          <line key={y} x1={0} x2={100} y1={y} y2={y} className="chart-gridline" vectorEffect="non-scaling-stroke" />
-        ))}
-        {days.map((day, column) => {
-          let y = BASELINE;
-          return OUTCOMES.map(([name, , color]) => {
-            const height = (Number(metrics.days[day][name] ?? 0) / max) * (BASELINE - PLOT_TOP);
-            y -= height;
-            return <rect key={`${day}-${name}`} x={column * barWidth + barWidth * 0.2} width={barWidth * 0.6} y={y} height={height} fill={color} />;
-          });
-        })}
-        <line x1={0} x2={100} y1={BASELINE} y2={BASELINE} className="chart-baseline" vectorEffect="non-scaling-stroke" />
-      </svg>
-      <div className="chart-axis">
+    <div className="chart">
+      <div className="chart-plot" role="img" aria-label="Outcomes per day">
+        <div className="chart-bars" style={columns}>
+          {days.map((day, column) => (
+            <div key={day} className="chart-bar" style={{ height: `${(totals[column] / scale) * 100}%` }}>
+              {OUTCOMES.map(([name, , color]) => (
+                <div key={name} className="chart-segment" style={{ flexGrow: count(day, name), background: color }} />
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+      <div className="chart-axis" style={columns}>
         {days.map((day) => (
           <span key={day}>{day.slice(5)}</span>
         ))}
@@ -90,7 +86,7 @@ function OutcomeChart({ metrics }: { metrics: Metrics }) {
         {OUTCOMES.map(([name, label, color]) => (
           <span key={name}>
             <span className="legend-swatch" style={{ background: color }} />
-            {label}
+            <span className="chart-legend-label">{label}</span>
           </span>
         ))}
       </div>

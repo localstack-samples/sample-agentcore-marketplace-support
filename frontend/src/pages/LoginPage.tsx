@@ -25,11 +25,11 @@ export default function LoginPage({ onSignedIn }: { onSignedIn: (session: Sessio
       <h1>StackLift Help Center</h1>
       <form className="card stack" onSubmit={submit}>
         <label className="field">
-          Email
+          <span>Email</span>
           <input value={username} onChange={(e) => setUsername(e.target.value)} autoComplete="username" />
         </label>
         <label className="field">
-          Password
+          <span>Password</span>
           <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="current-password" />
         </label>
         <button className="btn btn-primary" type="submit">

@@ -1,4 +1,4 @@
-import { NavLink, useNavigate } from "react-router-dom";
+import { NavLink, useLocation, useNavigate } from "react-router-dom";
 import { signOut, type Session } from "../auth";
 import { config } from "../config";
 import PersonaSwitcher from "./PersonaSwitcher";
@@ -12,6 +12,7 @@ interface Props {
 
 export default function TopBar({ session, isStaff, onSessionChange }: Props) {
   const navigate = useNavigate();
+  const section = currentSection(useLocation().pathname);
   const links = isStaff
     ? [["/console", "Support console"], ["/ops", "Ops dashboard"]]
     : [["/orders", "My orders"], ["/tickets", "My tickets"]];
@@ -25,7 +26,7 @@ export default function TopBar({ session, isStaff, onSessionChange }: Props) {
       </div>
       <nav>
         {links.map(([to, label]) => (
-          <NavLink key={to} to={to}>
+          <NavLink key={to} to={to} className={() => (section.startsWith(to) ? "active" : "")}>
             {label}
           </NavLink>
         ))}
@@ -52,4 +53,9 @@ export default function TopBar({ session, isStaff, onSessionChange }: Props) {
       </div>
     </header>
   );
+}
+
+/** The big-screen trace is part of the support console, so its tab stays active there. */
+function currentSection(pathname: string): string {
+  return pathname.startsWith("/trace") ? "/console" : pathname;
 }

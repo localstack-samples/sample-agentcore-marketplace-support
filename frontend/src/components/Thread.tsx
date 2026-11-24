@@ -46,7 +46,7 @@ function Bubble({ event, viewer }: { event: TicketEvent; viewer: Props["viewer"]
         {isCustomer && <span>{viewer === "customer" ? "You" : "Customer"}</span>}
         <span>{when(event.ts)}</span>
       </div>
-      {String(event.payload.text)}
+      <div className="bubble-text">{String(event.payload.text)}</div>
     </div>
   );
 }

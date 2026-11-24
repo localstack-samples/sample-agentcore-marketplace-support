@@ -11,7 +11,7 @@ export default function OrdersPage() {
       <h1>My orders</h1>
       {error && <div className="error">{error}</div>}
       <div className="card">
-        <table className="list">
+        <table className="list orders-table">
           <thead>
             <tr>
               <th>Order</th>
@@ -28,7 +28,7 @@ export default function OrdersPage() {
                 <td className="mono">{order.order_id}</td>
                 <td>{order.items.map((item) => item.title).join(", ")}</td>
                 <td>
-                  {order.seller}
+                  <div>{order.seller}</div>
                   {order.fulfillment === "SELLER" && <div className="muted">Shipped by seller</div>}
                 </td>
                 <td>
