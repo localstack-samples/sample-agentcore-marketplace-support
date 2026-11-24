@@ -25,10 +25,10 @@ TF_VARS += -var localstack_endpoint=$(LOCALSTACK_ENDPOINT)
 endif
 LAYER_DIR := build/layer/python
 
-.PHONY: usage check install unit lint agent-requirements build deploy seed test burst demo-reset web web-dev destroy outputs
+.PHONY: usage check install unit lint agent-requirements build deploy seed test burst demo-reset web web-dev destroy clean-localstack outputs
 
 usage:  ## Show the available targets
-	@grep -hE '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  %-14s %s\n", $$1, $$2}'
+	@grep -hE '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  %-18s %s\n", $$1, $$2}'
 
 check:  ## Check that the required tools are installed
 	@for tool in uv terraform lstk docker node npm aws; do \
@@ -81,6 +81,10 @@ web-dev: tf-init  ## Run the web app locally against the deployed API, with demo
 destroy: tf-init  ## Remove the stack and the agent log groups
 	cd $(TF_DIR) && $(TF) destroy -input=false -auto-approve $(TF_VARS)
 	uv run python scripts/delete_runtime_logs.py --region $(AWS_REGION)
+
+# Only the LocalStack workspace: deleting AWS state would leave real resources behind.
+clean-localstack:  ## Forget the LocalStack Terraform state after LocalStack starts empty
+	rm -f $(TF_DIR)/terraform.tfstate.d/localstack/terraform.tfstate*
 
 outputs: tf-init  ## Print the stack outputs as JSON
 	@cd $(TF_DIR) && $(TF) output -json
