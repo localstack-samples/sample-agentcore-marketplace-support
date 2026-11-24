@@ -8,6 +8,8 @@ locals {
   site_url = var.target == "aws" ? module.web.url : format(
     "%s://%s:%s", local.localstack.scheme, module.web.domain_name, coalesce(local.localstack.port, "4566")
   )
+  # Demo mode publishes the persona password with the site, so it stays off on AWS unless asked for.
+  demo_mode = var.demo_mode != null ? var.demo_mode : var.target == "localstack"
 }
 
 data "archive_file" "shared_layer" {
@@ -125,6 +127,6 @@ module "web" {
     userPoolId      = module.auth.user_pool_id
     webClientId     = module.auth.web_client_id
     cognitoEndpoint = var.target == "aws" ? "https://cognito-idp.${var.region}.amazonaws.com/" : "${trimsuffix(var.localstack_endpoint, "/")}/"
-    demoMode        = var.demo_mode
+    demoMode        = local.demo_mode
   }
 }

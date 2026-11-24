@@ -63,9 +63,9 @@ variable "notification_email" {
 }
 
 variable "demo_mode" {
-  description = "Show the persona switcher in the web app."
+  description = "Show the persona switcher in the web app. Unset means on for LocalStack and off for AWS."
   type        = bool
-  default     = false
+  default     = null
 }
 
 variable "log_retention_days" {
