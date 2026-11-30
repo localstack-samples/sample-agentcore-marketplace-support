@@ -51,6 +51,9 @@ export class Auth extends Construct {
       generateSecret: false,
       authFlows: { userPassword: true, userSrp: true },
       disableOAuth: true,
+      // The API scopes every customer request by custom:customer_id, so users must not be
+      // able to change it with their own token. `make seed` sets it with admin calls.
+      writeAttributes: new cognito.ClientAttributes().withStandardAttributes({ fullname: true }),
     });
 
     const invoke = new cognito.ResourceServerScope({
