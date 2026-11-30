@@ -8,10 +8,10 @@ ENV UV_COMPILE_BYTECODE=1 \
 
 # Dependencies and agent code are separate layers, so a code change uploads only the
 # small code layer. requirements.txt is exported from uv.lock by `make agent-requirements`.
-COPY agent/requirements.txt ./
+COPY requirements.txt ./
 RUN uv venv /app/.venv && uv pip install --python /app/.venv -r requirements.txt
 
-COPY agent/src /app/src
+COPY src /app/src
 
 RUN useradd --uid 1000 --no-create-home agent
 USER agent

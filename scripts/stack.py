@@ -1,8 +1,9 @@
 """Reads the outputs of the deployed stack and opens clients for it."""
 
+import argparse
 import json
 import os
-import subprocess
+import re
 from functools import cache
 from pathlib import Path
 
@@ -11,19 +12,25 @@ import boto3
 from stacklift.store import Store, open_store
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
+STACK_NAME = os.environ.get("PROJECT", "stacklift-support")
+JSON_OUTPUTS = {"features", "web_config"}
 
 
 @cache
 def outputs(target: str) -> dict:
-    terraform = ["terraform"] if target == "aws" else ["lstk", "--non-interactive", "terraform"]
-    result = subprocess.run(
-        [*terraform, f"-chdir={REPO_ROOT / 'infra'}", "output", "-json"],
-        env={**os.environ, "TF_WORKSPACE": target},
-        capture_output=True,
-        text=True,
-        check=True,
-    )
-    return {name: value["value"] for name, value in json.loads(result.stdout).items()}
+    """CloudFormation outputs of the CDK stack, with the snake_case names the scripts use.
+
+    `make` points the AWS SDK at LocalStack (AWS_ENDPOINT_URL) when TARGET=localstack.
+    """
+    region = os.environ.get("AWS_REGION", "us-east-1")
+    cloudformation = boto3.client("cloudformation", region_name=region)
+    stack = cloudformation.describe_stacks(StackName=STACK_NAME)["Stacks"][0]
+    result = {}
+    for output in stack.get("Outputs", []):
+        name = re.sub(r"(?<!^)(?=[A-Z])", "_", output["OutputKey"]).lower()
+        value = output["OutputValue"]
+        result[name] = json.loads(value) if name in JSON_OUTPUTS else value
+    return result
 
 
 def client(target: str, service: str):
@@ -42,3 +49,9 @@ def personas_file(target: str) -> Path:
 
 def load_personas(target: str) -> dict:
     return json.loads(personas_file(target).read_text())
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="Print the stack outputs as JSON.")
+    parser.add_argument("--target", choices=["aws", "localstack"], default="localstack")
+    print(json.dumps(outputs(parser.parse_args().target), indent=2))

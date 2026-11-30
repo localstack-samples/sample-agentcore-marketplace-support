@@ -5,7 +5,7 @@ import pytest
 
 from stacklift.tools.catalog import KNOWLEDGE_TOOL, TOOLS
 
-SCHEMAS = Path(__file__).parents[2] / "infra" / "modules" / "tools" / "schemas"
+SCHEMAS = Path(__file__).parents[2] / "infra" / "schemas"
 
 
 def schema_tools() -> dict[str, tuple[str, dict]]:

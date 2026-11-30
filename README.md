@@ -10,6 +10,8 @@ The agent is built with [Strands Agents](https://strandsagents.com) and runs on 
 
 The model is Gemini Flash through [OpenRouter](https://openrouter.ai), called with the OpenAI-compatible API. Any OpenAI-compatible endpoint works.
 
+The infrastructure is an [AWS CDK](https://aws.amazon.com/cdk/) app in TypeScript (`infra/`) instead of Terraform. The `make` targets are the same.
+
 ## How it works
 
 ```mermaid
@@ -57,7 +59,7 @@ flowchart LR
 | `agent/` | The Strands agent served by AgentCore Runtime, and its Dockerfile |
 | `shared/` | Domain code used by every Lambda: tools, guardrails, ticket rules, DynamoDB access |
 | `lambdas/` | Thin Lambda entry points: tool targets, invoker, ticket closer, HTTP APIs |
-| `infra/` | Terraform for the whole stack |
+| `infra/` | AWS CDK app (TypeScript) for the whole stack |
 | `frontend/` | React web app: customer portal, support console, live trace, ops dashboard |
 | `data/` | Seed data, policy documents and the golden tickets |
 | `scripts/` | Seeding, web publishing and the ticket burst generator |
@@ -67,9 +69,8 @@ flowchart LR
 
 - An AWS account in a Region where AgentCore Runtime, Gateway and Memory are available. The sample was tested in `us-west-2`.
 - AWS credentials for that account, for example a named profile.
-- [Terraform](https://developer.hashicorp.com/terraform/install) 1.9 or later.
-- Docker with Buildx (included in Docker Desktop and OrbStack). Terraform builds the agent image and pushes it to ECR. AgentCore needs a `linux/arm64` image: Apple silicon builds it natively; on x86 enable QEMU emulation (`docker run --privileged --rm tonistiigi/binfmt --install arm64`).
-- [uv](https://docs.astral.sh/uv/) and Node.js 22.
+- Docker with Buildx (included in Docker Desktop and OrbStack). CDK builds the agent image and pushes it to ECR. AgentCore needs a `linux/arm64` image: Apple silicon builds it natively; on x86 enable QEMU emulation (`docker run --privileged --rm tonistiigi/binfmt --install arm64`).
+- [uv](https://docs.astral.sh/uv/) and Node.js 22. `make install` also installs the AWS CDK CLI into `infra/node_modules`.
 - An [OpenRouter API key](https://openrouter.ai/settings/keys).
 
 ## Deploy to AWS
@@ -78,13 +79,13 @@ flowchart LR
 export AWS_PROFILE=<your-profile> AWS_REGION=us-west-2
 echo "OPENROUTER_API_KEY=<your-key>" > .env      # git-ignored
 
-make install                  # Python and web dependencies
-make deploy TARGET=aws        # Terraform: builds and pushes the agent image, creates the stack
+make install                  # Python, CDK and web dependencies
+make deploy TARGET=aws        # AWS CDK: builds and pushes the agent image, creates the stack
 make seed TARGET=aws          # demo data, persona logins, OpenRouter key into Secrets Manager
 make web TARGET=aws           # builds the web app and publishes it to S3 and CloudFront
 ```
 
-`make seed` prints the web app URL and one password for every persona. It also saves them in `.personas.aws.json` (git-ignored). The OpenRouter key goes straight into Secrets Manager and never reaches the Terraform state.
+`make seed` prints the web app URL and one password for every persona. It also saves them in `.personas.aws.json` (git-ignored). The OpenRouter key goes straight into Secrets Manager and never reaches the CloudFormation template.
 
 To run the web app on your machine against the deployed API, with a persona switcher, use `make web-dev TARGET=aws`.
 
@@ -92,7 +93,7 @@ To run the web app on your machine against the deployed API, with a persona swit
 
 [LocalStack](https://localstack.cloud) emulates AgentCore Runtime, Gateway and Memory on your machine, so the stack runs without an AWS account. AgentCore support in LocalStack is new. Use the `localstack/localstack-pro:dev` image until it is in a release. Some parts are still missing: [PARITY.md](PARITY.md) lists each difference from AWS and the tests it affects.
 
-You need a LocalStack auth token, [lstk](https://github.com/localstack/lstk) and the tools from the prerequisites above, but no AWS credentials. `make` runs Terraform through `lstk terraform`, which points every AWS endpoint at LocalStack.
+You need a LocalStack auth token, [lstk](https://github.com/localstack/lstk) and the tools from the prerequisites above, but no AWS credentials. `make` runs the AWS CDK through `lstk cdk`, which points every AWS endpoint at LocalStack.
 
 Set the image tag in the lstk config file (`lstk config path` prints where it is):
 
@@ -115,7 +116,7 @@ make seed TARGET=localstack
 make web TARGET=localstack
 ```
 
-`make seed` prints the web app URL, `http://agentcore.cloudfront.localhost.localstack.cloud:4566`, and the persona passwords. On LocalStack the web app starts in demo mode: the sign-in page lists the personas, and the top bar can switch between them. To turn it off, deploy with `TF_VAR_demo_mode=false make deploy TARGET=localstack`, then run `make web TARGET=localstack`. When LocalStack listens on another port, add the endpoint to every command, for example `make deploy TARGET=localstack LOCALSTACK_ENDPOINT=http://localhost.localstack.cloud:4599`.
+`make seed` prints the web app URL, `http://agentcore.cloudfront.localhost.localstack.cloud:4566`, and the persona passwords. On LocalStack the web app starts in demo mode: the sign-in page lists the personas, and the top bar can switch between them. To turn it off, deploy with `DEMO_MODE=false make deploy TARGET=localstack`, then run `make web TARGET=localstack`. When LocalStack listens on another port, add the endpoint to every command, for example `make deploy TARGET=localstack LOCALSTACK_ENDPOINT=http://localhost.localstack.cloud:4599`.
 
 The agent still calls OpenRouter, so a LocalStack run uses model tokens like an AWS run. `make destroy TARGET=localstack` removes the stack.
 
@@ -177,7 +178,7 @@ With `TARGET=localstack`, a test marked `parity_gap` is an expected failure, bec
 
 ## Optional features
 
-Each feature is a Terraform variable, off by default. Set it before `make deploy`, for example `export TF_VAR_enable_stop_session=true`.
+Each feature is a deploy setting, off by default. Set it as an upper-case environment variable before `make deploy`, for example `export ENABLE_STOP_SESSION=true`.
 
 | Variable | What it does |
 |---|---|
@@ -189,6 +190,8 @@ The golden suite has extra checks for these features that run when the flag is o
 
 ## Configuration
 
+Set any of these as an upper-case environment variable before `make deploy`, for example `INVOKER_MAX_CONCURRENCY=5`.
+
 | Variable | Default | Meaning |
 |---|---|---|
 | `model_id` | `google/gemini-3.8-flash` | OpenRouter model. `MODEL_ID=... make deploy` overrides it. |
@@ -197,7 +200,7 @@ The golden suite has extra checks for these features that run when the flag is o
 | `invoker_max_concurrency` | 3 | Tickets the agent works at the same time |
 | `notification_email` | empty | Optional address for team notifications (SNS email, confirm the subscription once) |
 | `localstack_site_name` | `agentcore` | First part of the web app domain on LocalStack (`http://agentcore.cloudfront.localhost.localstack.cloud:4566`). It is set when the distribution is created, so change it before the first `make deploy`. |
-| `demo_mode` | on for LocalStack, off for AWS | Persona buttons on the sign-in page and a persona switcher in the top bar. Keep it off on AWS: it publishes the demo password. Set `TF_VAR_demo_mode=false` (or `true`) before `make deploy` to change it. |
+| `demo_mode` | on for LocalStack, off for AWS | Persona buttons on the sign-in page and a persona switcher in the top bar. Keep it off on AWS: it publishes the demo password. Set `DEMO_MODE=false` (or `true`) before `make deploy` to change it. |
 
 Business rules (refund limit, return window, guarantee limits, repeat-contact threshold, reopen and auto-close windows) are SSM parameters under `/stacklift/support/`.
 

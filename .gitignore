@@ -12,13 +12,9 @@ __pycache__/
 .ruff_cache/
 *.egg-info/
 
-# Terraform
-.terraform/
-*.tfstate
-*.tfstate.*
-terraform.tfstate.d/
-*.tfplan
-crash.log
+# AWS CDK
+cdk.out/
+cdk.context.json
 
 # Build output
 frontend/public/config.json

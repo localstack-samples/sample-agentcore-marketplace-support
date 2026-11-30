@@ -1,6 +1,6 @@
 """Deletes the log groups that AgentCore Runtime creates for the stack's agents.
 
-Terraform does not own them, because the service creates them with the runtime.
+The CDK stack does not own them, because the service creates them with the runtime.
 """
 
 import argparse

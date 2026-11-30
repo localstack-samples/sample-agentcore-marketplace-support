@@ -1,6 +1,6 @@
 """Uploads the built web app (frontend/dist) to the site bucket and refreshes CloudFront.
 
-config.json belongs to Terraform, so this script never overwrites or deletes it.
+config.json is written by `make deploy`, so this script never overwrites or deletes it.
 """
 
 import argparse
@@ -11,7 +11,7 @@ import time
 import stack
 
 DIST = stack.REPO_ROOT / "frontend" / "dist"
-OWNED_BY_TERRAFORM = {"config.json"}
+OWNED_BY_DEPLOY = {"config.json"}
 
 
 def main() -> None:
@@ -30,7 +30,7 @@ def upload(s3, bucket: str, target: str) -> set[str]:
     keys = set()
     for path in sorted(p for p in DIST.rglob("*") if p.is_file()):
         key = path.relative_to(DIST).as_posix()
-        if key in OWNED_BY_TERRAFORM:
+        if key in OWNED_BY_DEPLOY:
             continue
         s3.put_object(Bucket=bucket, Key=key, Body=path.read_bytes(), **headers(key))
         keys.add(key)
@@ -56,7 +56,7 @@ def demo_mode(s3, bucket: str) -> bool:
 def remove_stale(s3, bucket: str, keep: set[str]) -> None:
     for page in s3.get_paginator("list_objects_v2").paginate(Bucket=bucket):
         for entry in page.get("Contents", []):
-            if entry["Key"] not in keep | OWNED_BY_TERRAFORM:
+            if entry["Key"] not in keep | OWNED_BY_DEPLOY:
                 s3.delete_object(Bucket=bucket, Key=entry["Key"])
 
 

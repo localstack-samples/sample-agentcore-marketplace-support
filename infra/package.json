@@ -1,0 +1,23 @@
+{
+  "name": "stacklift-support-infra",
+  "private": true,
+  "description": "AWS CDK app for the StackLift support stack",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "synth": "cdk synth --quiet",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "aws-cdk-lib": "2.278.0",
+    "constructs": "10.8.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "aws-cdk": "2.1149.0",
+    "tsx": "4.23.15",
+    "typescript": "^5.9.0"
+  }
+}

@@ -43,5 +43,5 @@ Checked on 2026-11-24 with LocalStack Pro from `main` (`5720f0d26b`, the source 
 - Long-term memory extraction on LocalStack needs Bedrock pointed at a model server: start LocalStack with `BEDROCK_INFERENCE_ENDPOINT`, `BEDROCK_INFERENCE_API_KEY`, `BEDROCK_DEFAULT_MODEL` and `BEDROCK_DEFAULT_EMBEDDING_MODEL`. OpenRouter serves both a chat model and `amazon/titan-embed-text-v2`.
 - Agent containers are named `ls-agentcore-<runtime>-<endpoint>-v<version>-<session>`. Idle sessions now stop on their own.
 - The agent container gets the LocalStack endpoint only when the LocalStack DNS server runs. Docker mode runs it. In host mode (`localstack.runtime.main`), keep the DNS server on (do not set `DNS_ADDRESS=0`), set `DNS_RESOLVE_IP` to the address of `host.docker.internal` as containers see it, and use an `EXTERNAL_SERVICE_PORTS_START`/`EXTERNAL_SERVICE_PORTS_END` range that no other LocalStack holds. Each agent session takes one of those host ports. Host mode was last checked on 2026-10-30.
-- `make` runs Terraform with `lstk terraform`, which reaches the AgentCore endpoints. `tflocal` is deprecated.
+- `make` runs the AWS CDK with `lstk cdk`, which reaches the AgentCore endpoints. `cdklocal` is deprecated.
 - The agent calls OpenRouter on the internet on both targets.
