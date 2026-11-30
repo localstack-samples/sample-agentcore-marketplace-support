@@ -12,7 +12,9 @@ endif
 CDK_DIR := infra
 # The CDK CLI comes from infra/node_modules, so both targets run the same version.
 export PATH := $(CURDIR)/$(CDK_DIR)/node_modules/.bin:$(PATH)
-CDK := $(if $(filter aws,$(TARGET)),cdk,lstk --non-interactive cdk)
+# lstk uses the repository config (.lstk/config.toml) from any folder.
+LSTK := lstk --non-interactive --config $(CURDIR)/.lstk/config.toml
+CDK := $(if $(filter aws,$(TARGET)),cdk,$(LSTK) cdk)
 # Settings the CDK app reads (see infra/lib/config.ts); the others come from the environment.
 CDK_ENV = TARGET=$(TARGET) LOCALSTACK_ENDPOINT=$(LOCALSTACK_ENDPOINT) $(if $(MODEL_ID),MODEL_ID=$(MODEL_ID))
 CDK_FLAGS := --no-notices --no-version-reporting --progress events

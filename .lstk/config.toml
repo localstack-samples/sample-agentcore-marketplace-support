@@ -1,0 +1,8 @@
+# lstk configuration for this sample. lstk reads it in place of your global config when you
+# run it from the repository root (`lstk config path` shows which file is used), and `make`
+# passes it with --config. It pins the image to localstack/localstack-pro:latest.
+
+[[containers]]
+type = "aws"     # LocalStack for AWS
+tag  = "latest"  # localstack/localstack-pro:latest
+port = "4566"    # Host port; set LOCALSTACK_ENDPOINT for make when you change it

@@ -28,3 +28,7 @@ test-results/
 .DS_Store
 .idea/
 .vscode/
+
+# lstk keeps its log next to the repository config
+.lstk/*
+!.lstk/config.toml

@@ -91,20 +91,20 @@ To run the web app on your machine against the deployed API, with a persona swit
 
 ## Run on LocalStack
 
-[LocalStack](https://localstack.cloud) emulates AgentCore Runtime, Gateway and Memory on your machine, so the stack runs without an AWS account. AgentCore support in LocalStack is new. Use the `localstack/localstack-pro:dev` image until it is in a release. Some parts are still missing: [PARITY.md](PARITY.md) lists each difference from AWS and the tests it affects.
+[LocalStack](https://localstack.cloud) emulates AgentCore Runtime, Gateway and Memory on your machine, so the stack runs without an AWS account. AgentCore support in LocalStack is new, and the sample runs on the `localstack/localstack-pro:latest` image. Some parts are still missing: [PARITY.md](PARITY.md) lists each difference from AWS and the tests it affects.
 
 You need a LocalStack auth token, [lstk](https://github.com/localstack/lstk) and the tools from the prerequisites above, but no AWS credentials. `make` runs the AWS CDK through `lstk cdk`, which points every AWS endpoint at LocalStack.
 
-Set the image tag in the lstk config file (`lstk config path` prints where it is):
+The repository has its own lstk config, [`.lstk/config.toml`](.lstk/config.toml), which pins the image to `latest`. lstk uses it when you run it from the repository root (`lstk config path` shows the file in use), and `make` passes it to every lstk command:
 
 ```toml
 [[containers]]
 type = "aws"
-tag  = "dev"
+tag  = "latest"
 port = "4566"
 ```
 
-Then start LocalStack and deploy:
+Then start LocalStack from the repository root and deploy:
 
 ```bash
 lstk start
